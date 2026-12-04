@@ -53,14 +53,18 @@ PITCH_SIZE = {1: "11v11", 2: "9v9", 3: "11v11", 4: "7v7", 5: "5v5", 6: "3v3"}
 
 # Fixtures that are NOT in the Youth workbook but still block a Woodstock
 # pitch and must show on the booking board.
-# Sittingbourne Valley FC (Sunday team, Medway Area Sunday Football League)
-# play their home games on Pitch 3, 10:30 kick-off. They are a separate
-# club, not Sittingbourne Youth, so priceNet is None: they block Pitch 3
-# and appear on the board and weekend list, but stay out of the Youth
-# month-end pitch-hire totals. Source: FA Full-Time team page, checked
-# 4 Dec 2026. Only one home fixture is listed there so far
-# (Sun 17 Jan 2027 vs Caspian Tigers First, cup); add more here as
-# Full-Time confirms them.
+# Each carries a "club" so the month-end invoice can be generated per club:
+# "youth" (Sittingbourne Youth), "ladies" (Sittingbourne FC Senior Ladies)
+# and "valley" (Sittingbourne Valley FC, Sunday team). Non-youth fixtures
+# are priced at the standard Oakgold pitch rates, but their totals stay in
+# their own club's invoice, never in the Youth totals.
+# Sources: FA Full-Time team pages, checked 4 Dec 2026.
+# - Valley (Medway Area Sunday Football League): home games on Pitch 3,
+#   10:30 kick-off. Only one home fixture is listed so far
+#   (Sun 17 Jan 2027 vs Caspian Tigers First, cup); add more here as
+#   Full-Time confirms them.
+# - Ladies (South East Counties Women's Football League): home games on the
+#   Main Pitch, 14:00 kick-off on Sundays, at Woodstock Park.
 EXTRA_FIXTURES = [
     {
         "id": "2027-01-17-Sittingbourne Valley-10:30",
@@ -74,7 +78,53 @@ EXTRA_FIXTURES = [
         "ko": "10:30",
         "opposition": "Caspian Tigers First",
         "venue": "W",
-        "priceNet": None,
+        "priceNet": 55,
+        "club": "valley",
+    },
+    {
+        "id": "2026-12-13-Sittingbourne Ladies-14:00",
+        "date": "2026-12-13",
+        "day": "Sun",
+        "team": "Sittingbourne Ladies",
+        "manager": "",
+        "league": "South East Counties Women's Football League",
+        "size": "11v11",
+        "pitch": 1,
+        "ko": "14:00",
+        "opposition": "Park Regis",
+        "venue": "W",
+        "priceNet": 100,
+        "club": "ladies",
+    },
+    {
+        "id": "2027-01-10-Sittingbourne Ladies-14:00",
+        "date": "2027-01-10",
+        "day": "Sun",
+        "team": "Sittingbourne Ladies",
+        "manager": "",
+        "league": "South East Counties Women's Football League",
+        "size": "11v11",
+        "pitch": 1,
+        "ko": "14:00",
+        "opposition": "Big Bear",
+        "venue": "W",
+        "priceNet": 100,
+        "club": "ladies",
+    },
+    {
+        "id": "2027-02-07-Sittingbourne Ladies-14:00",
+        "date": "2027-02-07",
+        "day": "Sun",
+        "team": "Sittingbourne Ladies",
+        "manager": "",
+        "league": "South East Counties Women's Football League",
+        "size": "11v11",
+        "pitch": 1,
+        "ko": "14:00",
+        "opposition": "Lydd Town",
+        "venue": "W",
+        "priceNet": 100,
+        "club": "ladies",
     },
 ]
 
@@ -286,6 +336,7 @@ def extract(path):
                     "opposition": opp,
                     "venue": venue,
                     "priceNet": price,
+                    "club": "youth",
                 })
                 if ko is None and short not in EXCLUDED_TEAMS:
                     anomalies.append(
@@ -302,9 +353,10 @@ def extract(path):
     return teams, fixtures, anomalies
 
 
-def month_totals(fixtures, year, month):
+def month_totals(fixtures, year, month, club="youth"):
     rows = [f for f in fixtures
-            if f["date"].startswith(f"{year:04d}-{month:02d}")
+            if f.get("club", "youth") == club
+            and f["date"].startswith(f"{year:04d}-{month:02d}")
             and f["ko"] is not None and f["priceNet"] is not None]
     net = sum(f["priceNet"] for f in rows)
     vat = round(net * VAT_RATE, 2)

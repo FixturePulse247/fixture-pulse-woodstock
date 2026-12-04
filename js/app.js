@@ -25,8 +25,30 @@
     "U10 (L) Red", "U11 Blue", "U11 Red", "U11 Yellow", "U11 (L) Red",
     "U12 Green", "U12 Red", "U12 White", "U12 Yellow", "U13 Black",
     "U13 Red", "U13 (L) Red", "U14 Black", "U14 Red", "U15 Red",
-    "U18 Prem", "U18 Red"
+    "U18 Prem", "U18 Red", "Sittingbourne Ladies", "Sittingbourne Valley"
   ];
+
+  /* One month-end invoice per club: youth, ladies and valley each get
+     their own totals and PDF. A fixture's club comes from fixtures.json;
+     a manual booking's club comes from its team name. */
+  var CLUBS = [
+    { id: "youth", label: "Sittingbourne Youth", org: "Sittingbourne Youth FC" },
+    { id: "ladies", label: "Sittingbourne Ladies", org: "Sittingbourne Ladies FC" },
+    { id: "valley", label: "Sittingbourne Valley", org: "Sittingbourne Valley FC" }
+  ];
+  function clubForTeam(team) {
+    if (team === "Sittingbourne Ladies") return "ladies";
+    if (team === "Sittingbourne Valley") return "valley";
+    return "youth";
+  }
+  function clubById(id) {
+    for (var i = 0; i < CLUBS.length; i++) if (CLUBS[i].id === id) return CLUBS[i];
+    return CLUBS[0];
+  }
+  function selectedClub() {
+    var sel = $("club-select");
+    return sel && sel.value ? sel.value : "youth";
+  }
 
   var PITCHES = [
     { n: 1, name: "Main Pitch", size: "11v11" },
@@ -182,7 +204,7 @@
         size: f.size || "", pitch: f.pitch, ko: f.ko,
         startMin: toMin(f.ko), durationMin: FIXTURE_MIN,
         priceNet: f.priceNet, source: "fixture", notes: "",
-        opposition: f.opposition || ""
+        opposition: f.opposition || "", club: f.club || "youth"
       });
     });
     manual.forEach(function (m) {
@@ -190,7 +212,8 @@
         id: m.id, date: m.date, team: m.team, manager: "", size: "",
         pitch: m.pitch, ko: m.start, startMin: toMin(m.start),
         durationMin: m.durationMin, priceNet: rateFor(m.pitch),
-        source: "manual", notes: m.notes || "", opposition: ""
+        source: "manual", notes: m.notes || "", opposition: "",
+        club: clubForTeam(m.team)
       });
     });
     return out;
@@ -384,22 +407,31 @@
   }
 
   /* ---------- month-end ---------- */
-  function monthsInData() {
+  function monthsInData(club) {
     var set = {};
-    allBookings().forEach(function (b) { set[b.date.slice(0, 7)] = true; });
+    allBookings().forEach(function (b) { if (b.club === club) set[b.date.slice(0, 7)] = true; });
     return Object.keys(set).sort();
   }
-  function monthRows(yearMonth) {
+  function monthRows(yearMonth, club) {
     var rows = allBookings().filter(function (b) {
-      return b.date.slice(0, 7) === yearMonth && b.ko != null;
+      return b.club === club && b.date.slice(0, 7) === yearMonth && b.ko != null;
     }).sort(function (a, b) {
       return (a.date + (a.ko || "")).localeCompare(b.date + (b.ko || ""));
     });
     return rows;
   }
   function renderMonthEnd() {
+    var csel = $("club-select");
+    if (csel && !csel.options.length) {
+      CLUBS.forEach(function (c) {
+        var o = document.createElement("option");
+        o.value = c.id;
+        o.textContent = c.label;
+        csel.appendChild(o);
+      });
+    }
     var sel = $("month-select");
-    var months = monthsInData();
+    var months = monthsInData(selectedClub());
     var current = sel.value;
     sel.innerHTML = "";
     months.forEach(function (m) {
@@ -419,10 +451,11 @@
   }
   function renderMonthTable() {
     var ym = $("month-select").value;
+    var club = selectedClub();
     var wrap = $("month-summary");
     wrap.innerHTML = "";
     if (!ym) { wrap.textContent = "No bookings."; return; }
-    var rows = monthRows(ym);
+    var rows = monthRows(ym, club);
     var priced = rows.filter(function (r) { return r.priceNet != null; });
     var unpriced = rows.filter(function (r) { return r.priceNet == null; });
     var table = document.createElement("table");
@@ -464,11 +497,13 @@
 
   function downloadMonthPdf() {
     var ym = $("month-select").value;
+    var club = selectedClub();
+    var clubInfo = clubById(club);
     if (!ym || !window.jspdf) return;
     var parts = ym.split("-");
     var monthName = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1)
       .toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-    var rows = monthRows(ym);
+    var rows = monthRows(ym, club);
     var priced = rows.filter(function (r) { return r.priceNet != null; });
     var unpriced = rows.filter(function (r) { return r.priceNet == null; });
     var build = function (logo) {
@@ -480,10 +515,10 @@
     }
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Woodstock Pitch Hire \u2014 " + monthName, 14, titleY);
+    doc.text("Woodstock Pitch Hire \u2014 " + clubInfo.label + " \u2014 " + monthName, 14, titleY);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(11);
-    doc.text("Sittingbourne Youth FC", 14, subY);
+    doc.text(clubInfo.org, 14, subY);
     var body = priced.map(function (r) {
       var vat = Math.round(r.priceNet * 0.2 * 100) / 100;
       return [fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team,
@@ -512,7 +547,7 @@
     doc.setFontSize(9);
     var now = new Date();
     doc.text("Prices net, VAT at 20%. Generated " + fmtDateLong(now) + " at " + fmtTime(now) + ".", 14, y + 24);
-    doc.save("woodstock-pitch-hire-" + ym + ".pdf");
+    doc.save("woodstock-pitch-hire-" + club + "-" + ym + ".pdf");
     };
     if (window.fetch) {
       fetch("assets/logo.png").then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
@@ -665,6 +700,7 @@
     });
     $("f-pitch").addEventListener("change", updatePriceLine);
     $("month-select").addEventListener("change", renderMonthTable);
+    $("club-select").addEventListener("change", renderMonthEnd);
     $("download-pdf").addEventListener("click", downloadMonthPdf);
     $("booking-form").addEventListener("submit", function (e) {
       e.preventDefault();

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:08:38.990319+00:00",
+  "generatedAt": "2026-12-04T23:09:55.001429+00:00",
   "source": "Sittingbourne Youth 26-27 - WORING VERSION.xlsx (Drive 1UjTmWS2-asjsEij-xBM4Ql7b5alr4RLI)",
   "ratesNet": {
     "1": 100,
@@ -221,7 +221,8 @@
       "ko": "09:30",
       "opposition": "Sittingbourne Green",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-09-06-U13 Black-10:00",
@@ -235,7 +236,8 @@
       "ko": "10:00",
       "opposition": "Margate",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-06-U18 Red-10:00",
@@ -249,7 +251,8 @@
       "ko": "10:00",
       "opposition": "Whitstable Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-09-06-U12 White-11:30",
@@ -263,7 +266,8 @@
       "ko": "11:30",
       "opposition": "Bearsted FC",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-06-U15 Red-12:30",
@@ -277,7 +281,8 @@
       "ko": "12:30",
       "opposition": "Faversham Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-09-13-U13 Black-10:00",
@@ -291,7 +296,8 @@
       "ko": "10:00",
       "opposition": "Herne Bay (C)",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-13-U11 Red-11:00",
@@ -305,7 +311,8 @@
       "ko": "11:00",
       "opposition": "Larkfield FC",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-09-13-U12 White-11:30",
@@ -319,7 +326,8 @@
       "ko": "11:30",
       "opposition": "Bearsted Athletic (Cup)",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-13-U15 Red-12:30",
@@ -333,7 +341,8 @@
       "ko": "12:30",
       "opposition": "Lordswood (C)",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-09-13-U13 Red-13:00",
@@ -347,7 +356,8 @@
       "ko": "13:00",
       "opposition": "Northfleet Eagles U13 Whites",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-20-U13 Black-10:00",
@@ -361,7 +371,8 @@
       "ko": "10:00",
       "opposition": "Deal Town",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-20-U18 Red-10:00",
@@ -375,7 +386,8 @@
       "ko": "10:00",
       "opposition": "Ramsgate (C)",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-09-20-U11 Blue-11:00",
@@ -389,7 +401,8 @@
       "ko": "11:00",
       "opposition": "Vinters Valley",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-09-20-U12 Yellow-11:30",
@@ -403,7 +416,8 @@
       "ko": "11:30",
       "opposition": "Staplehurst Monarchs Youth",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-20-U15 Red-12:30",
@@ -417,7 +431,8 @@
       "ko": "12:30",
       "opposition": "Langton Green",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-09-27-U18 Prem-10:00",
@@ -431,7 +446,8 @@
       "ko": "10:00",
       "opposition": "Ashford Utd",
       "venue": "W",
-      "priceNet": 100
+      "priceNet": 100,
+      "club": "youth"
     },
     {
       "id": "2026-09-27-U12 Yellow-10:00",
@@ -445,7 +461,8 @@
       "ko": "10:00",
       "opposition": "Barming Youth U12 Blues",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-27-U11 Red-11:00",
@@ -459,7 +476,8 @@
       "ko": "11:00",
       "opposition": "Kings Holl Colts",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-09-27-U13 Red-12:30",
@@ -473,7 +491,8 @@
       "ko": "12:30",
       "opposition": "Anchorians U13 Panthers",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-09-27-U14 Red-12:30",
@@ -487,7 +506,8 @@
       "ko": "12:30",
       "opposition": "Bearsted",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-10-04-U12 White-10:00",
@@ -501,7 +521,8 @@
       "ko": "10:00",
       "opposition": "Maidstone Utd Amber",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-10-04-U18 Red-10:00",
@@ -515,7 +536,8 @@
       "ko": "10:00",
       "opposition": "Herne Bay",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-10-04-U11 Blue-11:00",
@@ -529,7 +551,8 @@
       "ko": "11:00",
       "opposition": "Roseacre Raiders",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-10-04-U15 Red-12:30",
@@ -543,7 +566,8 @@
       "ko": "12:30",
       "opposition": "Whitstable Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-10-11-U11 Red-09:30",
@@ -557,7 +581,8 @@
       "ko": "09:30",
       "opposition": "Tunbridge Wells Hurricanes",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-10-11-U18 Prem-10:00",
@@ -571,7 +596,8 @@
       "ko": "10:00",
       "opposition": "Cray Wanders",
       "venue": "W",
-      "priceNet": 100
+      "priceNet": 100,
+      "club": "youth"
     },
     {
       "id": "2026-10-11-U12 White-10:00",
@@ -585,7 +611,8 @@
       "ko": "10:00",
       "opposition": "Staplehurst Monarchs United (Cup)",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-10-11-U13 Red-11:45",
@@ -599,7 +626,8 @@
       "ko": "11:45",
       "opposition": "Woodcoombe Youth U13",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-10-11-U14 Red-12:30",
@@ -613,7 +641,8 @@
       "ko": "12:30",
       "opposition": "Hythe Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-01-U12 White-10:00",
@@ -627,7 +656,8 @@
       "ko": "10:00",
       "opposition": "Lenham Wanderers U12 Yellow",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-01-U18 Red-10:00",
@@ -641,7 +671,8 @@
       "ko": "10:00",
       "opposition": "Cuxton 1991 U18 KYL",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-01-U15 Red-12:30",
@@ -655,7 +686,8 @@
       "ko": "12:30",
       "opposition": "Hythe Town - CUP",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-01-U14 Red-14:15",
@@ -669,7 +701,8 @@
       "ko": "14:15",
       "opposition": "Bromley FC U14 KYL",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-07-U12 Red-09:30",
@@ -683,7 +716,8 @@
       "ko": "09:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-07-U14 Black-10:00",
@@ -697,7 +731,8 @@
       "ko": "10:00",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-07-U8 Red-10:00",
@@ -711,7 +746,8 @@
       "ko": "10:00",
       "opposition": "Vinters Rangers U8",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U10 Grey-09:30",
@@ -725,7 +761,8 @@
       "ko": "09:30",
       "opposition": "Anchorians U10 Lions",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U18 Prem-10:00",
@@ -739,7 +776,8 @@
       "ko": "10:00",
       "opposition": "Deal Town U18",
       "venue": "W",
-      "priceNet": 100
+      "priceNet": 100,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U11 Red-11:00",
@@ -753,7 +791,8 @@
       "ko": "11:00",
       "opposition": "Ditton Minors",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U13 Red-12:30",
@@ -767,7 +806,8 @@
       "ko": "12:30",
       "opposition": "Ashford United U13 FDYL",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U10 Orange-12:30",
@@ -781,7 +821,8 @@
       "ko": "12:30",
       "opposition": "Hempstead Valley U10 Vipers",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-08-U10 (L) Red-14:00",
@@ -795,7 +836,8 @@
       "ko": "14:00",
       "opposition": "Medway United U10 Girls South",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-14-U9 Yellow-09:30",
@@ -809,7 +851,8 @@
       "ko": "09:30",
       "opposition": "Kings Hill FC U9",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-11-14-U12 Green-10:00",
@@ -823,7 +866,8 @@
       "ko": "10:00",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-14-U14 Black-10:00",
@@ -837,7 +881,8 @@
       "ko": "10:00",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-14-U7 Red-10:30",
@@ -851,7 +896,8 @@
       "ko": "10:30",
       "opposition": "Hartley De Sales U7",
       "venue": "W",
-      "priceNet": 20
+      "priceNet": 20,
+      "club": "youth"
     },
     {
       "id": "2026-11-14-U8 Red-11:00",
@@ -865,7 +911,8 @@
       "ko": "11:00",
       "opposition": "Aylesford Royals U8",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-11-15-U12 White-10:00",
@@ -879,7 +926,8 @@
       "ko": "10:00",
       "opposition": "Roseacre Raiders U12 Yellow",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-15-U18 Red-10:00",
@@ -893,7 +941,8 @@
       "ko": "10:00",
       "opposition": "Hythe Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-15-U10 Yellow-10:00",
@@ -907,7 +956,8 @@
       "ko": "10:00",
       "opposition": "Real 60 U10 Pumas",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-15-U12 Yellow-11:30",
@@ -921,7 +971,8 @@
       "ko": "11:30",
       "opposition": "Ditton Minors",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-15-U15 Red-12:30",
@@ -935,7 +986,8 @@
       "ko": "12:30",
       "opposition": "Bearsted U15 KYL",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-21-U12 Red-09:30",
@@ -949,7 +1001,8 @@
       "ko": "09:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-21-U10 Red-09:30",
@@ -963,7 +1016,8 @@
       "ko": "09:30",
       "opposition": "TOURNAMENT HOME",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-21-U8 Black-10:00",
@@ -977,7 +1031,8 @@
       "ko": "10:00",
       "opposition": "Paddock Wood U8",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-11-21-U10 Black-11:00",
@@ -991,7 +1046,8 @@
       "ko": "11:00",
       "opposition": "TOURNAMENT HOME",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-21-U12 Green-11:30",
@@ -1005,7 +1061,8 @@
       "ko": "11:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U10 Grey-09:30",
@@ -1019,7 +1076,8 @@
       "ko": "09:30",
       "opposition": "Cuxton 1991 U10 Avengers",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U12 Yellow-10:00",
@@ -1033,7 +1091,8 @@
       "ko": "10:00",
       "opposition": "Castle Colts U12 Colts",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U11 Blue-11:00",
@@ -1047,7 +1106,8 @@
       "ko": "11:00",
       "opposition": "Tonbridge Jnr Blackhawks",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U14 Red-12:30",
@@ -1061,7 +1121,8 @@
       "ko": "12:30",
       "opposition": "Staplehurst Monarchs United U14",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U10 Orange-12:30",
@@ -1075,7 +1136,8 @@
       "ko": "12:30",
       "opposition": "Kent Football Academy U10",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-22-U10 (L) Red-14:00",
@@ -1089,7 +1151,8 @@
       "ko": "14:00",
       "opposition": "Medway Town U10 PINX",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-28-U8 Red-10:00",
@@ -1103,7 +1166,8 @@
       "ko": "10:00",
       "opposition": "Roseacre Raiders Yellows U8",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-11-28-U7 Red-10:30",
@@ -1117,7 +1181,8 @@
       "ko": "10:30",
       "opposition": "Big Bear FC U7",
       "venue": "W",
-      "priceNet": 20
+      "priceNet": 20,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U10 Grey-09:30",
@@ -1131,7 +1196,8 @@
       "ko": "09:30",
       "opposition": "Riverview U10 Jets",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U13 Black-10:00",
@@ -1145,7 +1211,8 @@
       "ko": "10:00",
       "opposition": "Hythe Town FC U13",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U10 Yellow-11:00",
@@ -1159,7 +1226,8 @@
       "ko": "11:00",
       "opposition": "Cliffe Woods Colts U10 Athletic",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U12 White-11:30",
@@ -1173,7 +1241,8 @@
       "ko": "11:30",
       "opposition": "Staplehurst Monarchs",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U15 Red-12:30",
@@ -1187,7 +1256,8 @@
       "ko": "12:30",
       "opposition": "Chatham Town",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-11-29-U13 Red-13:30",
@@ -1201,7 +1271,8 @@
       "ko": "13:30",
       "opposition": "Istead United Colts U13 Blue",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-05-U9 Yellow-09:30",
@@ -1215,7 +1286,8 @@
       "ko": "09:30",
       "opposition": "Sevenoaks Town Invicta U9",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-12-05-U12 Green-10:30",
@@ -1229,7 +1301,8 @@
       "ko": "10:30",
       "opposition": "FIXTURE",
       "venue": "",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-05-U7 Red-10:30",
@@ -1243,7 +1316,8 @@
       "ko": "10:30",
       "opposition": "Roseacre Raiders Blues U7",
       "venue": "W",
-      "priceNet": 20
+      "priceNet": 20,
+      "club": "youth"
     },
     {
       "id": "2026-12-05-U8 Black-11:00",
@@ -1257,7 +1331,8 @@
       "ko": "11:00",
       "opposition": "Tunbridge Wells Youth Tigers U8",
       "venue": "W",
-      "priceNet": 40
+      "priceNet": 40,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U10 Orange-09:30",
@@ -1271,7 +1346,8 @@
       "ko": "09:30",
       "opposition": "Medway Town U10 Orange",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U18 Prem-10:00",
@@ -1285,7 +1361,8 @@
       "ko": "10:00",
       "opposition": "Phoenix Sports",
       "venue": "W",
-      "priceNet": 100
+      "priceNet": 100,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U12 Yellow-10:00",
@@ -1299,7 +1376,8 @@
       "ko": "10:00",
       "opposition": "Aylesford U12 Rockets",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U15 Red-12:30",
@@ -1313,7 +1391,8 @@
       "ko": "12:30",
       "opposition": "Long Lane U15 KYL",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U14 Red-14:00",
@@ -1327,7 +1406,8 @@
       "ko": "14:00",
       "opposition": "Aylesford U14 FC",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-12-06-U10 (L) Red-14:00",
@@ -1341,7 +1421,8 @@
       "ko": "14:00",
       "opposition": "Tonbridge Junior U10 Halos",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-12-U12 Red-10:30",
@@ -1355,7 +1436,8 @@
       "ko": "10:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-12-U10 Black-10:30",
@@ -1369,7 +1451,8 @@
       "ko": "10:30",
       "opposition": "FIXTURE",
       "venue": "",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U10 Grey-09:30",
@@ -1383,7 +1466,8 @@
       "ko": "09:30",
       "opposition": "New Ash Green Junior U10 Rhinos",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U13 Black-10:00",
@@ -1397,7 +1481,8 @@
       "ko": "10:00",
       "opposition": "Sheppey United Youth U13",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U18 Red-10:00",
@@ -1411,7 +1496,8 @@
       "ko": "10:00",
       "opposition": "Ramsgate",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U10 Orange-11:00",
@@ -1425,7 +1511,8 @@
       "ko": "11:00",
       "opposition": "Riverview U10 Rifles",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U12 Yellow-11:30",
@@ -1439,7 +1526,8 @@
       "ko": "11:30",
       "opposition": "Snodland Town Nomads Whites",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U11 Blue-12:30",
@@ -1453,7 +1541,8 @@
       "ko": "12:30",
       "opposition": "Tonbridge Junior",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2026-12-13-U13 Red-13:00",
@@ -1467,7 +1556,23 @@
       "ko": "13:00",
       "opposition": "Swanscombe Tigers Stripes",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
+    },
+    {
+      "id": "2026-12-13-Sittingbourne Ladies-14:00",
+      "date": "2026-12-13",
+      "day": "Sun",
+      "team": "Sittingbourne Ladies",
+      "manager": "",
+      "league": "South East Counties Women's Football League",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "14:00",
+      "opposition": "Park Regis",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "ladies"
     },
     {
       "id": "2026-12-19-U12 Red-09:30",
@@ -1481,7 +1586,8 @@
       "ko": "09:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2026-12-19-U14 Black-10:00",
@@ -1495,7 +1601,8 @@
       "ko": "10:00",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2026-12-20-U10 Yellow-10:00",
@@ -1509,7 +1616,8 @@
       "ko": "10:00",
       "opposition": "Medway United U10 West",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-09-U14 Black-10:00",
@@ -1523,7 +1631,8 @@
       "ko": "10:00",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2027-01-09-U12 Green-11:00",
@@ -1537,7 +1646,8 @@
       "ko": "11:00",
       "opposition": "FIXTURE",
       "venue": "",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-10-U11 Red-09:30",
@@ -1551,7 +1661,8 @@
       "ko": "09:30",
       "opposition": "Hollands & Blair",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-10-U11 Blue-11:00",
@@ -1565,7 +1676,23 @@
       "ko": "11:00",
       "opposition": "Barming Youth U11",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
+    },
+    {
+      "id": "2027-01-10-Sittingbourne Ladies-14:00",
+      "date": "2027-01-10",
+      "day": "Sun",
+      "team": "Sittingbourne Ladies",
+      "manager": "",
+      "league": "South East Counties Women's Football League",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "14:00",
+      "opposition": "Big Bear",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "ladies"
     },
     {
       "id": "2027-01-10-U15 Red-TBC",
@@ -1579,7 +1706,8 @@
       "ko": null,
       "opposition": "Kennington Juniors U15",
       "venue": "",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2027-01-16-U12 Red-09:30",
@@ -1593,7 +1721,8 @@
       "ko": "09:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-17-U10 (L) Red-09:30",
@@ -1607,7 +1736,8 @@
       "ko": "09:30",
       "opposition": "Herne Bay Youth",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-17-U13 Black-10:00",
@@ -1621,7 +1751,8 @@
       "ko": "10:00",
       "opposition": "Dover Athletic",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-17-Sittingbourne Valley-10:30",
@@ -1635,7 +1766,8 @@
       "ko": "10:30",
       "opposition": "Caspian Tigers First",
       "venue": "W",
-      "priceNet": null
+      "priceNet": 55,
+      "club": "valley"
     },
     {
       "id": "2027-01-17-U13 Red-13:00",
@@ -1649,7 +1781,8 @@
       "ko": "13:00",
       "opposition": "Rainham 84 Youth Invicta",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-17-U14 Red-TBC",
@@ -1663,7 +1796,8 @@
       "ko": null,
       "opposition": "Folkestone Invicta Youth U14",
       "venue": "",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2027-01-23-U12 Red-09:30",
@@ -1677,7 +1811,8 @@
       "ko": "09:30",
       "opposition": "FIXTURE",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U11 Red-09:30",
@@ -1691,7 +1826,8 @@
       "ko": "09:30",
       "opposition": "Snodland Town Blues",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U13 Black-10:00",
@@ -1705,7 +1841,8 @@
       "ko": "10:00",
       "opposition": "Baypoint U13",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U11 Blue-11:00",
@@ -1719,7 +1856,8 @@
       "ko": "11:00",
       "opposition": "Hollands & Blair Colts U11",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U12 White-11:30",
@@ -1733,7 +1871,8 @@
       "ko": "11:30",
       "opposition": "Ditton Minors U12",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U10 (L) Red-12:30",
@@ -1747,7 +1886,8 @@
       "ko": "12:30",
       "opposition": "Kennington Juniors",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-24-U13 Red-13:00",
@@ -1761,7 +1901,8 @@
       "ko": "13:00",
       "opposition": "Big Bear U13",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-30-U12 Green-11:00",
@@ -1775,7 +1916,8 @@
       "ko": "11:00",
       "opposition": "FIXTURE",
       "venue": "",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-01-31-U11 Blue-11:00",
@@ -1789,7 +1931,8 @@
       "ko": "11:00",
       "opposition": "Kings Hill Rangers",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-01-31-U14 Red-TBC",
@@ -1803,7 +1946,8 @@
       "ko": null,
       "opposition": "Rochester City U14 KYL",
       "venue": "",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     },
     {
       "id": "2027-02-07-U11 Red-09:30",
@@ -1817,7 +1961,8 @@
       "ko": "09:30",
       "opposition": "Hollands & Blair",
       "venue": "W",
-      "priceNet": 45
+      "priceNet": 45,
+      "club": "youth"
     },
     {
       "id": "2027-02-07-U13 Black-10:00",
@@ -1831,7 +1976,8 @@
       "ko": "10:00",
       "opposition": "Herne Bay FC",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
     },
     {
       "id": "2027-02-07-U13 Red-13:00",
@@ -1845,7 +1991,23 @@
       "ko": "13:00",
       "opposition": "Medway United U13 East",
       "venue": "W",
-      "priceNet": 50
+      "priceNet": 50,
+      "club": "youth"
+    },
+    {
+      "id": "2027-02-07-Sittingbourne Ladies-14:00",
+      "date": "2027-02-07",
+      "day": "Sun",
+      "team": "Sittingbourne Ladies",
+      "manager": "",
+      "league": "South East Counties Women's Football League",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "14:00",
+      "opposition": "Lydd Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "ladies"
     },
     {
       "id": "2027-02-07-U15 Red-TBC",
@@ -1859,7 +2021,8 @@
       "ko": null,
       "opposition": "Sheppey United U15",
       "venue": "",
-      "priceNet": 55
+      "priceNet": 55,
+      "club": "youth"
     }
   ]
 }
