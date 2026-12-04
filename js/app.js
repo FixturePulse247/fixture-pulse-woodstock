@@ -194,7 +194,7 @@
       var pr = document.createElement("span");
       pr.className = "pitch-rate";
       pr.textContent = p.size.toUpperCase() + " \u00B7 " +
-        (rate != null ? gbp(rate) + " NET" : "Price TBC");
+        (rate != null ? gbp(Math.round(rate * 1.2 * 100) / 100) + " INC VAT" : "Price TBC");
       head.appendChild(name);
       head.appendChild(pr);
       section.appendChild(head);
@@ -466,7 +466,7 @@
     var n = parseInt($("f-pitch").value, 10);
     var rate = rateFor(n);
     $("f-price").textContent = rate != null
-      ? "Pitch price: " + gbp(rate) + " + VAT (" + gbp(rate * 1.2) + " total)"
+      ? "Pitch price: " + gbp(Math.round(rate * 1.2 * 100) / 100) + " (inc VAT)"
       : "Pitch price: to confirm";
   }
   function openBookingForm(prefill) {
@@ -499,7 +499,7 @@
     var lines = [
       ["Pitch", pitchLabel(b.pitch)],
       ["Time", (b.ko || "TBC") + (b.startMin != null ? "–" + fmtMin(Math.min(b.startMin + b.durationMin, SLOT_END)) : "")],
-      ["Price", b.priceNet != null ? gbp(b.priceNet) + " + VAT" : "To confirm"]
+      ["Price", b.priceNet != null ? gbp(Math.round(b.priceNet * 1.2 * 100) / 100) + " (inc VAT)" : "To confirm"]
     ];
     if (b.manager) lines.push(["Manager", b.manager]);
     if (b.size) lines.push(["Format", b.size]);
