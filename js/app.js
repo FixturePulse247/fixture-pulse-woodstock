@@ -718,6 +718,16 @@
     $("gate-password").addEventListener("keydown", function (e) {
       if (e.key === "Enter") { e.preventDefault(); tryPass(); }
     });
+    var showBtn = $("gate-show");
+    showBtn.addEventListener("click", function () {
+      var pw = $("gate-password");
+      var showing = pw.type === "text";
+      pw.type = showing ? "password" : "text";
+      showBtn.classList.toggle("showing", !showing);
+      showBtn.setAttribute("aria-pressed", String(!showing));
+      showBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+      pw.focus();
+    });
     $("gate-password").focus();
   }
 
