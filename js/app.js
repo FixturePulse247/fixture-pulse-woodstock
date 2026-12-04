@@ -359,10 +359,48 @@
   }
 
   /* ---------- weekend list ---------- */
+  function weeksInData() {
+    var set = {};
+    allBookings().forEach(function (b) {
+      if (b.source !== "fixture") return;
+      var d = parseISO(b.date);
+      var sat = new Date(d);
+      sat.setDate(d.getDate() - ((d.getDay() + 1) % 7)); // Saturday of that week
+      set[iso(sat)] = true;
+    });
+    return Object.keys(set).sort();
+  }
+  function selectedWeekSaturday() {
+    var sel = $("week-select");
+    return (sel && sel.value) ? parseISO(sel.value) : comingSaturday();
+  }
+  function fillWeekSelect() {
+    var sel = $("week-select");
+    var weeks = weeksInData();
+    var current = sel.value;
+    sel.innerHTML = "";
+    weeks.forEach(function (w) {
+      var opt = document.createElement("option");
+      opt.value = w;
+      opt.textContent = fmtDateLong(parseISO(w));
+      sel.appendChild(opt);
+    });
+    if (weeks.length) {
+      var coming = iso(comingSaturday());
+      sel.value = (current && weeks.indexOf(current) !== -1) ? current
+        : (weeks.indexOf(coming) !== -1 ? coming : weeks[weeks.length - 1]);
+    }
+  }
   function renderWeekend() {
-    var sat = comingSaturday();
+    var sat = selectedWeekSaturday();
     var sun = new Date(sat);
     sun.setDate(sun.getDate() + 1);
+    var heading = document.querySelector("#weekend h2");
+    if (heading) {
+      heading.textContent = (iso(sat) === iso(comingSaturday()))
+        ? "This weekend at Woodstock"
+        : "Week of " + fmtDateLong(sat);
+    }
     var wrap = $("weekend-list");
     wrap.innerHTML = "";
     [sat, sun].forEach(function (d) {
@@ -583,7 +621,7 @@
   }
   function downloadWeekPdf() {
     if (!window.jspdf) return;
-    var sat = comingSaturday();
+    var sat = selectedWeekSaturday();
     var fri = new Date(sat);
     fri.setDate(fri.getDate() + 6);
     var rangeLabel = sat.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) +
@@ -852,6 +890,7 @@
     $("f-pitch").addEventListener("change", updatePriceLine);
     $("month-select").addEventListener("change", renderMonthTable);
     $("club-select").addEventListener("change", renderMonthEnd);
+    $("week-select").addEventListener("change", renderWeekend);
     $("download-pdf").addEventListener("click", downloadMonthPdf);
     $("download-weekly").addEventListener("click", downloadWeekPdf);
     $("booking-form").addEventListener("submit", function (e) {
@@ -896,6 +935,7 @@
     }).then(function (json) {
       data = json;
       renderBoard();
+      fillWeekSelect();
       renderWeekend();
       renderMonthEnd();
     }).catch(function () {
