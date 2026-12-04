@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T23:09:55.001429+00:00",
+  "generatedAt": "2026-12-04T23:26:04.653151+00:00",
   "source": "Sittingbourne Youth 26-27 - WORING VERSION.xlsx (Drive 1UjTmWS2-asjsEij-xBM4Ql7b5alr4RLI)",
   "ratesNet": {
     "1": 100,
@@ -1335,6 +1335,21 @@
       "club": "youth"
     },
     {
+      "id": "2026-12-05-Sittingbourne FC-15:00",
+      "date": "2026-12-05",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Deal Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
       "id": "2026-12-06-U10 Orange-09:30",
       "date": "2026-12-06",
       "day": "Sun",
@@ -1453,6 +1468,21 @@
       "venue": "",
       "priceNet": 45,
       "club": "youth"
+    },
+    {
+      "id": "2026-12-12-Sittingbourne FC-15:00",
+      "date": "2026-12-12",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Punjab United",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
     },
     {
       "id": "2026-12-13-U10 Grey-09:30",
@@ -1620,6 +1650,21 @@
       "club": "youth"
     },
     {
+      "id": "2026-12-28-Sittingbourne FC-13:00",
+      "date": "2026-12-28",
+      "day": "Mon",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "13:00",
+      "opposition": "Sheppey United",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
       "id": "2027-01-09-U14 Black-10:00",
       "date": "2027-01-09",
       "day": "Sat",
@@ -1723,6 +1768,21 @@
       "venue": "W",
       "priceNet": 50,
       "club": "youth"
+    },
+    {
+      "id": "2027-01-16-Sittingbourne FC-15:00",
+      "date": "2027-01-16",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Broadbridge Heath",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
     },
     {
       "id": "2027-01-17-U10 (L) Red-09:30",
@@ -1920,6 +1980,21 @@
       "club": "youth"
     },
     {
+      "id": "2027-01-30-Sittingbourne FC-15:00",
+      "date": "2027-01-30",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Sevenoaks Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
       "id": "2027-01-31-U11 Blue-11:00",
       "date": "2027-01-31",
       "day": "Sun",
@@ -2023,6 +2098,111 @@
       "venue": "",
       "priceNet": 55,
       "club": "youth"
+    },
+    {
+      "id": "2027-02-09-Sittingbourne FC-19:45",
+      "date": "2027-02-09",
+      "day": "Tue",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "19:45",
+      "opposition": "Erith Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-02-13-Sittingbourne FC-15:00",
+      "date": "2027-02-13",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Horley Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-02-27-Sittingbourne FC-15:00",
+      "date": "2027-02-27",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Crowborough Athletic",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-03-13-Sittingbourne FC-15:00",
+      "date": "2027-03-13",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Herne Bay",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-03-27-Sittingbourne FC-15:00",
+      "date": "2027-03-27",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Margate",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-04-03-Sittingbourne FC-15:00",
+      "date": "2027-04-03",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "AFC Croydon Athletic",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
+    },
+    {
+      "id": "2027-04-17-Sittingbourne FC-15:00",
+      "date": "2027-04-17",
+      "day": "Sat",
+      "team": "Sittingbourne FC",
+      "manager": "Joe Anderson",
+      "league": "Isthmian League South East Division",
+      "size": "11v11",
+      "pitch": 1,
+      "ko": "15:00",
+      "opposition": "Eastbourne Town",
+      "venue": "W",
+      "priceNet": 100,
+      "club": "first-team"
     }
   ]
 }

@@ -566,6 +566,98 @@
     }
   }
 
+  /* ---------- weekly list PDF (coming Saturday to Friday) ---------- */
+  var WEEK_BOX_TITLES = {
+    "first-team": "Sittingbourne FC \u2014 First Team",
+    "ladies": "Sittingbourne Ladies",
+    "valley": "Sittingbourne Valley"
+  };
+  function weekRow(b) {
+    var team = b.team;
+    if (b.club !== "youth" && b.opposition) team += " vs " + b.opposition;
+    return [b.ko || "TBC", team, pitchLabel(b.pitch), b.size || "", b.manager || ""];
+  }
+  function sortPitchThenTime(a, b) {
+    if (a.pitch !== b.pitch) return (a.pitch || 99) - (b.pitch || 99);
+    return (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin);
+  }
+  function downloadWeekPdf() {
+    if (!window.jspdf) return;
+    var sat = comingSaturday();
+    var fri = new Date(sat);
+    fri.setDate(fri.getDate() + 6);
+    var rangeLabel = sat.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) +
+      " \u2013 " + fri.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var build = function (logo) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var titleY = 18, subY = 25, cy = 38;
+    if (logo) {
+      doc.addImage(logo, "PNG", 14, 8, 55, 9.8);
+      titleY = 28; subY = 35; cy = 44;
+    }
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("Woodstock \u2014 This Week's Fixtures", 14, titleY);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text(rangeLabel + "  |  Home fixtures at Woodstock", 14, subY);
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(sat);
+      d.setDate(d.getDate() + i);
+      var list = bookingsForDate(iso(d)).filter(function (b) { return b.source === "fixture"; });
+      if (!list.length) continue;
+      var youth = list.filter(function (b) { return b.club === "youth"; }).sort(sortPitchThenTime);
+      var others = list.filter(function (b) { return b.club !== "youth"; });
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text(fmtDateLong(d), 14, cy);
+      cy += 7;
+      if (youth.length) {
+        doc.autoTable({
+          startY: cy,
+          head: [["Kick-off", "Team", "Pitch", "Format", "Manager"]],
+          body: youth.map(weekRow),
+          styles: { fontSize: 10 },
+          headStyles: { fillColor: [0, 165, 255] }
+        });
+        cy = doc.lastAutoTable.finalY + 5;
+      }
+      ["first-team", "ladies", "valley"].forEach(function (cid) {
+        var rows = others.filter(function (b) { return b.club === cid; }).sort(sortPitchThenTime);
+        if (!rows.length) return;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text(WEEK_BOX_TITLES[cid], 14, cy + 1);
+        doc.autoTable({
+          startY: cy + 4,
+          head: [["Kick-off", "Team", "Pitch", "Format", "Manager"]],
+          body: rows.map(weekRow),
+          styles: { fontSize: 10 },
+          headStyles: { fillColor: [0, 165, 255] }
+        });
+        cy = doc.lastAutoTable.finalY + 5;
+      });
+      cy += 4;
+    }
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    var now = new Date();
+    doc.text("Generated " + fmtDateLong(now) + " at " + fmtTime(now) + ".", 14, cy + 2);
+    doc.save("woodstock-weekly-list-" + iso(sat) + ".pdf");
+    };
+    if (window.fetch) {
+      fetch("assets/logo.png").then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
+        if (!blob) { build(null); return; }
+        var fr = new FileReader();
+        fr.onload = function () { build(fr.result); };
+        fr.onerror = function () { build(null); };
+        fr.readAsDataURL(blob);
+      }).catch(function () { build(null); });
+    } else {
+      build(null);
+    }
+  }
+
   /* ---------- modals ---------- */
   function showModal(id) { $(id).hidden = false; }
   function hideModal(id) { $(id).hidden = true; }
@@ -761,6 +853,7 @@
     $("month-select").addEventListener("change", renderMonthTable);
     $("club-select").addEventListener("change", renderMonthEnd);
     $("download-pdf").addEventListener("click", downloadMonthPdf);
+    $("download-weekly").addEventListener("click", downloadWeekPdf);
     $("booking-form").addEventListener("submit", function (e) {
       e.preventDefault();
       var team = teamFromForm();

@@ -256,6 +256,7 @@ section:first-child { margin-top: 12px; }
 .btn-danger { background: #ffffff; color: var(--red); border-color: var(--red); }
 
 /* ---------- weekend list ---------- */
+.weekend-actions { margin-top: 16px; }
 .day-group { margin-bottom: 20px; }
 .day-group h3 {
   font-family: var(--display);
