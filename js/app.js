@@ -66,6 +66,9 @@
   function fmtDateShort(d) {
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
+  function fmtTime(d) {
+    return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  }
   function gbp(n) { return "\u00A3" + Number(n).toFixed(2); }
   function isU16(name) {
     return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "") === "u16red";
@@ -468,13 +471,19 @@
     var rows = monthRows(ym);
     var priced = rows.filter(function (r) { return r.priceNet != null; });
     var unpriced = rows.filter(function (r) { return r.priceNet == null; });
+    var build = function (logo) {
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    var titleY = 18, subY = 25, tableY = 31;
+    if (logo) {
+      doc.addImage(logo, "PNG", 14, 8, 55, 9.8);
+      titleY = 28; subY = 35; tableY = 41;
+    }
     doc.setFont("helvetica", "bold");
     doc.setFontSize(16);
-    doc.text("Woodstock Pitch Hire \u2014 " + monthName, 14, 18);
+    doc.text("Woodstock Pitch Hire \u2014 " + monthName, 14, titleY);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(11);
-    doc.text("Sittingbourne Youth FC", 14, 25);
+    doc.text("Sittingbourne Youth FC", 14, subY);
     var body = priced.map(function (r) {
       var vat = Math.round(r.priceNet * 0.2 * 100) / 100;
       return [fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team,
@@ -484,7 +493,7 @@
       body.push([fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team, "To confirm", "\u2014", "\u2014", "\u2014"]);
     });
     doc.autoTable({
-      startY: 31,
+      startY: tableY,
       head: [["Date", "Kick-off", "Team", "Pitch", "Price", "VAT", "Line total"]],
       body: body,
       styles: { fontSize: 10 },
@@ -501,8 +510,21 @@
     doc.text("Total: " + gbp(net + vatTot), 14, y + 14);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
-    doc.text("Prices net, VAT at 20%. Generated " + fmtDateLong(new Date()) + ".", 14, y + 24);
+    var now = new Date();
+    doc.text("Prices net, VAT at 20%. Generated " + fmtDateLong(now) + " at " + fmtTime(now) + ".", 14, y + 24);
     doc.save("woodstock-pitch-hire-" + ym + ".pdf");
+    };
+    if (window.fetch) {
+      fetch("assets/logo.png").then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
+        if (!blob) { build(null); return; }
+        var fr = new FileReader();
+        fr.onload = function () { build(fr.result); };
+        fr.onerror = function () { build(null); };
+        fr.readAsDataURL(blob);
+      }).catch(function () { build(null); });
+    } else {
+      build(null);
+    }
   }
 
   /* ---------- modals ---------- */
