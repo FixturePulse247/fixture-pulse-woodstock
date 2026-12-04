@@ -270,7 +270,8 @@ section:first-child { margin-top: 12px; }
   align-items: baseline;
   padding: 10px 4px;
   border-bottom: 1px solid var(--grey-border);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 .fixture-row .ko { font-weight: 800; min-width: 52px; }
 .fixture-row .team { font-weight: 700; }
@@ -379,5 +380,6 @@ table.summary tr.totals td { font-weight: 800; border-top: 2px solid #000000; }
   .pitch-head .pitch-name { font-size: 1.25rem; }
   .pitch-head .pitch-rate { font-size: 1.05rem; }
   .form-row { grid-template-columns: 1fr; }
-  .fixture-row .meta { margin-left: 0; }
+  .fixture-row { gap: 8px; font-size: 0.875rem; }
+  .fixture-row .ko { min-width: 46px; }
 }
