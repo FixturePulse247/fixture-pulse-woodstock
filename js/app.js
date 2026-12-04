@@ -445,7 +445,7 @@
     unpriced.forEach(function (r) {
       var tr = document.createElement("tr");
       tr.innerHTML = "<td>" + fmtDateShort(parseISO(r.date)) + "</td><td>" + (r.ko || "TBC") + "</td>" +
-        "<td></td><td class=\"tbc\">To confirm</td>" +
+        "<td></td><td class=\"tbc\">" + pitchLabel(r.pitch) + "</td>" +
         "<td class=\"num tbc\">\u2014</td><td class=\"num tbc\">\u2014</td><td class=\"num tbc\">\u2014</td>";
       tr.children[2].textContent = r.team;
       tbody.appendChild(tr);
@@ -490,7 +490,7 @@
         pitchLabel(r.pitch), gbp(r.priceNet), gbp(vat), gbp(r.priceNet + vat)];
     });
     unpriced.forEach(function (r) {
-      body.push([fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team, "To confirm", "\u2014", "\u2014", "\u2014"]);
+      body.push([fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team, pitchLabel(r.pitch), "\u2014", "\u2014", "\u2014"]);
     });
     doc.autoTable({
       startY: tableY,

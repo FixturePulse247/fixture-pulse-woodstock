@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T18:30:17.324238+00:00",
+  "generatedAt": "2026-12-04T23:08:38.990319+00:00",
   "source": "Sittingbourne Youth 26-27 - WORING VERSION.xlsx (Drive 1UjTmWS2-asjsEij-xBM4Ql7b5alr4RLI)",
   "ratesNet": {
     "1": 100,
@@ -1622,6 +1622,20 @@
       "opposition": "Dover Athletic",
       "venue": "W",
       "priceNet": 50
+    },
+    {
+      "id": "2027-01-17-Sittingbourne Valley-10:30",
+      "date": "2027-01-17",
+      "day": "Sun",
+      "team": "Sittingbourne Valley",
+      "manager": "Paul Hewish",
+      "league": "Medway Area Sunday Football League",
+      "size": "11v11",
+      "pitch": 3,
+      "ko": "10:30",
+      "opposition": "Caspian Tigers First",
+      "venue": "W",
+      "priceNet": null
     },
     {
       "id": "2027-01-17-U13 Red-13:00",

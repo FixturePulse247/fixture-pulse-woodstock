@@ -51,6 +51,33 @@ VAT_RATE = 0.20
 
 PITCH_SIZE = {1: "11v11", 2: "9v9", 3: "11v11", 4: "7v7", 5: "5v5", 6: "3v3"}
 
+# Fixtures that are NOT in the Youth workbook but still block a Woodstock
+# pitch and must show on the booking board.
+# Sittingbourne Valley FC (Sunday team, Medway Area Sunday Football League)
+# play their home games on Pitch 3, 10:30 kick-off. They are a separate
+# club, not Sittingbourne Youth, so priceNet is None: they block Pitch 3
+# and appear on the board and weekend list, but stay out of the Youth
+# month-end pitch-hire totals. Source: FA Full-Time team page, checked
+# 4 Dec 2026. Only one home fixture is listed there so far
+# (Sun 17 Jan 2027 vs Caspian Tigers First, cup); add more here as
+# Full-Time confirms them.
+EXTRA_FIXTURES = [
+    {
+        "id": "2027-01-17-Sittingbourne Valley-10:30",
+        "date": "2027-01-17",
+        "day": "Sun",
+        "team": "Sittingbourne Valley",
+        "manager": "Paul Hewish",
+        "league": "Medway Area Sunday Football League",
+        "size": "11v11",
+        "pitch": 3,
+        "ko": "10:30",
+        "opposition": "Caspian Tigers First",
+        "venue": "W",
+        "priceNet": None,
+    },
+]
+
 
 def safe_fill_rgb(cell):
     try:
@@ -310,6 +337,11 @@ def main():
     wb = openpyxl.load_workbook(wb_path, data_only=True)
     modified = None
     teams, fixtures, anomalies = extract(wb_path)
+    # Fixtures from outside the workbook (e.g. Sittingbourne Valley on
+    # Pitch 3) — merged in so a workbook re-import keeps them.
+    fixtures = fixtures + [dict(f) for f in EXTRA_FIXTURES]
+    fixtures.sort(key=lambda f: (f["date"], f["ko"] or "99:99", f["pitch"] or 99,
+                                 f["team"]))
 
     data = {
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
