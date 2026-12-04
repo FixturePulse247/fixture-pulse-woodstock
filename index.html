@@ -54,8 +54,10 @@
     <h2 class="display-heading">This weekend at Woodstock</h2>
     <div id="weekend-list"></div>
     <div class="month-row">
-      <label for="week-select">Week</label>
-      <select id="week-select"></select>
+      <div class="field">
+        <label for="week-select">Week</label>
+        <select id="week-select"></select>
+      </div>
       <button id="download-weekly" class="btn btn-primary" type="button">Download weekly list</button>
     </div>
   </section>
@@ -63,10 +65,14 @@
   <section id="monthend" aria-label="Month-end for Woodstock">
     <h2 class="display-heading">Month-end &mdash; for Woodstock</h2>
     <div class="month-row">
-      <label for="club-select">Club</label>
-      <select id="club-select"></select>
-      <label for="month-select">Month</label>
-      <select id="month-select"></select>
+      <div class="field">
+        <label for="club-select">Club</label>
+        <select id="club-select"></select>
+      </div>
+      <div class="field">
+        <label for="month-select">Month</label>
+        <select id="month-select"></select>
+      </div>
       <button id="download-pdf" class="btn btn-primary" type="button">Download PDF</button>
     </div>
     <div id="month-summary"></div>
