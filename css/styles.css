@@ -206,7 +206,12 @@ section:first-child { margin-top: 12px; }
   padding: 12px 6px 10px;
   text-align: center;
   line-height: 1.3;
-  min-height: 74px;
+  min-height: 88px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .slot:hover { background: #eef8ff; }
 .slot .slot-time {
@@ -228,7 +233,7 @@ section:first-child { margin-top: 12px; }
 .slot.booked .slot-team {
   display: block;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: #ffffff;
   overflow-wrap: break-word;
 }

@@ -8,9 +8,9 @@
   "use strict";
 
   var SLOT_START = 9 * 60 + 30; // 09:30
-  var SLOT_END = 16 * 60;       // 16:00
+  var SLOT_END = 17 * 60;       // 17:00 (last slot starts 16:30)
   var SLOT_MIN = 30;
-  var SLOT_COUNT = (SLOT_END - SLOT_START) / SLOT_MIN; // 13
+  var SLOT_COUNT = (SLOT_END - SLOT_START) / SLOT_MIN; // 15
   var FIXTURE_MIN = 90; // a workbook fixture blocks its pitch for 90 minutes
   var LS_KEY = "fp-manual-bookings-v1";
   var U16_MSG = "U16 Red is excluded from the Woodstock Pitch Booking System and can't be booked.";
@@ -941,7 +941,7 @@
       var durationMin = parseInt($("f-length").value, 10);
       if (!dateStr || startMin == null || startMin < SLOT_START ||
           startMin + durationMin > SLOT_END) {
-        showClash("Cannot book", "Bookings run 09:30–16:00 in 30-minute slots.");
+        showClash("Cannot book", "Bookings run 09:30–16:30 in 30-minute slots and must finish by 17:00.");
         return;
       }
       var clash = findClash(dateStr, pitch, startMin, durationMin, null);
