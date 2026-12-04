@@ -356,6 +356,36 @@ table.summary tr.totals td { font-weight: 800; border-top: 2px solid #000000; }
   text-transform: uppercase;
   margin: 0 0 14px;
 }
+
+/* ---------- shared password gate ---------- */
+.gate {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  z-index: 1000;
+  overflow-y: auto;
+}
+.gate[hidden] { display: none; }
+.gate-card {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+.gate-card .logo { max-width: 360px; }
+.gate-card input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  margin: 12px 0;
+  border: 1px solid var(--grey-border);
+  border-radius: 6px;
+}
+.gate-card .btn { width: 100%; }
+.gate-error { color: var(--red); margin: 8px 0 0; }
 #booking-form label {
   display: block;
   font-weight: 700;

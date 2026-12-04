@@ -18,6 +18,10 @@
   var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBva3J2ZnVkZ3BqcGJjc2ZzZHV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MTQ0MjcsImV4cCI6MjExMTk5MDQyN30.43hbY5j2WG3DkeMgN-olwIGIi_mIo0wpN6vwAye-T0A";
   var SB_REFRESH_MS = 30000; // re-fetch shared bookings every 30 seconds
   var sbOnline = false; // true once a Supabase round-trip has succeeded
+  /* Shared password gate (a simple gate, not high security): SHA-256 of the
+     shared password. To change the password, replace this with the SHA-256
+     hex digest of the new one. */
+  var SITE_PASSWORD_HASH = "fc6c25922b4ca7ca2d8c7f4be0ea8d4724affb23dcc66118fd431ab19b0875b6";
 
   var TEAMS = [
     "U7 Red", "U8 Black", "U8 Red", "U9 Yellow", "U10 Black", "U10 Blue",
@@ -674,8 +678,53 @@
     showModal("details-modal");
   }
 
+  /* ---------- shared password gate ---------- */
+  function sha256hex(str) {
+    var buf = new TextEncoder().encode(str);
+    return crypto.subtle.digest("SHA-256", buf).then(function (hash) {
+      return Array.from(new Uint8Array(hash)).map(function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  function authed() {
+    try { return sessionStorage.getItem("fp-auth") === "1"; } catch (e) { return false; }
+  }
+  function initGate() {
+    var gate = $("gate");
+    gate.hidden = false;
+    var tryPass = function () {
+      var val = $("gate-password").value;
+      if (!val) return;
+      if (!window.crypto || !crypto.subtle) {
+        $("gate-error").textContent = "This browser can't check the password — try another browser.";
+        $("gate-error").hidden = false;
+        return;
+      }
+      sha256hex(val).then(function (hex) {
+        if (hex === SITE_PASSWORD_HASH) {
+          try { sessionStorage.setItem("fp-auth", "1"); } catch (e) {}
+          gate.hidden = true;
+          init();
+        } else {
+          $("gate-error").textContent = "Wrong password — try again.";
+          $("gate-error").hidden = false;
+          $("gate-password").value = "";
+          $("gate-password").focus();
+        }
+      });
+    };
+    $("gate-enter").addEventListener("click", tryPass);
+    $("gate-password").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); tryPass(); }
+    });
+    $("gate-password").focus();
+  }
+
   /* ---------- wire up ---------- */
   function init() {
+    if (!authed()) { initGate(); return; }
+    $("gate").hidden = true;
     loadManual();
     fetchShared();
     setInterval(fetchShared, SB_REFRESH_MS);

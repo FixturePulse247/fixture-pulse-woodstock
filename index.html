@@ -10,6 +10,19 @@
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<!-- Shared password gate: shown until the password is entered (once per tab). -->
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <img src="assets/logo.png" alt="Fixture Pulse 24/7 — every fixture. every change." class="logo" width="527" height="94">
+    <h1 class="display-heading">Pitch bookings</h1>
+    <p class="subtitle"><span aria-hidden="true">&#9917;</span> Woodstock &middot; Sittingbourne Youth</p>
+    <p>Enter the shared password to continue.</p>
+    <input id="gate-password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">
+    <button id="gate-enter" class="btn btn-primary" type="button">Enter</button>
+    <p id="gate-error" class="gate-error" hidden>Wrong password &mdash; try again.</p>
+  </div>
+</div>
+
 <header class="site-header">
   <img src="assets/logo.png" alt="Fixture Pulse 24/7 — every fixture. every change." class="logo" width="527" height="94">
 </header>
