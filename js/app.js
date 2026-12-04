@@ -21,7 +21,7 @@
   /* Shared password gate (a simple gate, not high security): SHA-256 of the
      shared password. To change the password, replace this with the SHA-256
      hex digest of the new one. */
-  var SITE_PASSWORD_HASH = "fc6c25922b4ca7ca2d8c7f4be0ea8d4724affb23dcc66118fd431ab19b0875b6";
+  var SITE_PASSWORD_HASH = "286ccf5a462d38b59cb978feccf2e31da0b6dcdd6f43e7531b1eb40104b44910";
 
   var TEAMS = [
     "U7 Red", "U8 Black", "U8 Red", "U9 Yellow", "U10 Black", "U10 Blue",
