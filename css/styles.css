@@ -14,6 +14,8 @@
 
 * { box-sizing: border-box; }
 
+html, body { overflow-x: hidden; }
+
 body {
   margin: 0;
   background: #ffffff;
@@ -272,11 +274,12 @@ section:first-child { margin-top: 12px; }
   border-bottom: 1px solid var(--grey-border);
   flex-wrap: nowrap;
   white-space: nowrap;
+  overflow: hidden;
 }
-.fixture-row .ko { font-weight: 800; min-width: 52px; }
-.fixture-row .team { font-weight: 700; }
-.fixture-row .pitch { color: var(--grey-text); }
-.fixture-row .meta { color: var(--grey-text); margin-left: auto; }
+.fixture-row .ko { font-weight: 800; min-width: 52px; flex-shrink: 0; }
+.fixture-row .team { font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fixture-row .pitch { color: var(--grey-text); flex-shrink: 0; }
+.fixture-row .meta { color: var(--grey-text); margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .no-fixtures { color: var(--grey-text); }
 
 /* ---------- month-end ---------- */
@@ -300,6 +303,10 @@ section:first-child { margin-top: 12px; }
   width: 100%;
 }
 .month-row select { width: auto; min-width: 200px; }
+#month-summary {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 table.summary {
   width: 100%;
   border-collapse: collapse;
