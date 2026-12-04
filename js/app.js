@@ -342,7 +342,10 @@
       h.textContent = fmtDateLong(d);
       group.appendChild(h);
       var list = bookingsForDate(iso(d)).filter(function (b) { return b.source === "fixture"; })
-        .sort(function (a, b) { return (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin); });
+        .sort(function (a, b) {
+          if (a.pitch !== b.pitch) return (a.pitch || 99) - (b.pitch || 99);
+          return (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin);
+        });
       if (!list.length) {
         var none = document.createElement("p");
         none.className = "no-fixtures";
