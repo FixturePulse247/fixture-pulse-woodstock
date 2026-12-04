@@ -1,12 +1,15 @@
+/* Fixture Pulse 24/7 — Woodstock Pitch Booking
+   Agreed design: bright blue #00A5FF, black and white only.
+   Heavy condensed display type for headings, system sans for the rest. */
 :root {
   --blue: #00a5ff;
   --blue-dark: #0088d4;
   --black: #111111;
   --grey-text: #555555;
-  --border: #e3e6e8;
+  --grey-border: #dfe3e6;
   --red: #e5484d;
-  --red-bg: #fdecec;
   --row-bg: #f7f9fa;
+  --display: "Anton", "Arial Black", "Helvetica Neue", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -19,16 +22,18 @@ body {
   line-height: 1.45;
 }
 
+/* ---------- header ---------- */
 .site-header {
   text-align: center;
-  padding: 20px 16px 8px;
+  padding: 28px 16px 0;
   background: #ffffff;
 }
 
 .logo {
   display: block;
   margin: 0 auto;
-  max-width: 100%;
+  max-width: 527px;
+  width: 100%;
   height: auto;
   border: 0;
   outline: 0;
@@ -36,135 +41,235 @@ body {
   background: transparent;
 }
 
-.site-nav {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  padding: 12px 0 4px;
-  border-bottom: 1px solid var(--border);
-}
-.site-nav a {
-  color: var(--black);
-  text-decoration: none;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 6px;
-}
-.site-nav a:hover { color: var(--blue-dark); }
-
 main {
   max-width: 1100px;
   margin: 0 auto;
   padding: 8px 16px 48px;
 }
 
-section { margin-top: 32px; }
-h2 { font-size: 1.35rem; margin: 0 0 12px; }
-h3 { margin: 0 0 12px; }
+section { margin-top: 36px; }
+section:first-child { margin-top: 12px; }
 
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
+/* ---------- headings ---------- */
+.display-heading {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
 }
-.section-head h2 { margin: 0; }
-
-/* Buttons */
-.btn {
-  font: inherit;
+.subtitle {
+  color: var(--blue);
   font-weight: 700;
-  padding: 10px 18px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  cursor: pointer;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  margin: 10px 0 0;
 }
-.btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover { background: var(--blue-dark); }
-.btn-ghost { background: #fff; color: var(--black); border-color: var(--border); }
-.btn-ghost:hover { border-color: var(--blue); color: var(--blue-dark); }
-.btn-danger { background: #fff; color: var(--red); border-color: var(--red); }
+.subtitle span { letter-spacing: 0; }
 
-/* Day picker */
-.day-picker {
+/* ---------- day strip ---------- */
+.day-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 22px 2px 10px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.day-card {
+  flex: 0 0 auto;
+  min-width: 104px;
+  padding: 14px 10px 12px;
+  border-radius: 16px;
+  border: 1.5px solid var(--grey-border);
+  background: #ffffff;
+  color: #000000;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  line-height: 1.15;
+}
+.day-card:hover { border-color: var(--blue); }
+.day-card.selected {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #000000;
+}
+.day-card .dc-dow {
+  display: block;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+.day-card .dc-num {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2.3rem;
+  line-height: 1.15;
+}
+.day-card .dc-mon {
+  display: block;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- other date / new booking ---------- */
+.other-date {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  padding: 10px 2px 0;
 }
-.day-picker input[type="date"] {
+.other-date label {
+  color: var(--grey-text);
+  font-size: 1.1rem;
+}
+.other-date input[type="date"] {
   font: inherit;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  font-size: 1.05rem;
+  padding: 10px 16px;
+  border: 1.5px solid var(--grey-border);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #000000;
 }
-.date-label { font-weight: 700; }
+.new-booking-row {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16px;
+}
 
-/* Board */
-.board {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
+/* ---------- board: one section per pitch ---------- */
+.day-heading {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 20px 0 18px;
 }
-.pitch-col {
-  border: 1px solid var(--border);
-  border-radius: 10px;
+.board { display: block; }
+.pitch-section {
+  border: 1.5px solid var(--grey-border);
+  border-radius: 16px;
   overflow: hidden;
-  background: #fff;
+  background: #ffffff;
+  margin-bottom: 18px;
 }
 .pitch-head {
   background: var(--blue);
-  color: #fff;
-  padding: 8px 6px;
-  text-align: center;
-  font-weight: 800;
-  line-height: 1.25;
+  color: #000000;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
 }
-.pitch-head small { display: block; font-weight: 600; opacity: 0.9; }
+.pitch-head .pitch-name {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pitch-head .pitch-rate {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 .pitch-slots {
   display: grid;
-  grid-template-rows: repeat(13, 44px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px;
 }
 .slot {
-  border: 0;
-  border-top: 1px solid var(--border);
-  background: #fff;
+  border: 2px dashed var(--blue);
+  border-radius: 12px;
+  background: #ffffff;
   font: inherit;
-  font-size: 0.82rem;
-  color: var(--grey-text);
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 12px 6px 10px;
   text-align: center;
+  line-height: 1.3;
+  min-height: 74px;
 }
 .slot:hover { background: #eef8ff; }
+.slot .slot-time {
+  display: block;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #000000;
+}
+.slot .slot-state {
+  display: block;
+  color: var(--blue);
+  font-size: 1rem;
+  margin-top: 2px;
+}
 .slot.booked {
   background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border: 2px solid var(--blue);
 }
-.slot.booked .slot-team { display: block; font-size: 0.8rem; }
-.slot.booked .slot-time { display: block; font-weight: 400; font-size: 0.72rem; opacity: 0.9; }
-.slot.clash {
-  background: var(--red);
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
+.slot.booked .slot-team {
+  display: block;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+  overflow-wrap: break-word;
 }
-.slot.manual { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.15); }
+.slot.booked .slot-time {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+.slot.manual { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.2); }
 
-/* Weekend list */
-.day-group { margin-bottom: 18px; }
-.day-group h3 { color: var(--blue-dark); margin-bottom: 6px; }
+/* ---------- buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 800;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--blue); color: #000000; }
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-ghost { background: #ffffff; color: #000000; border-color: var(--grey-border); }
+.btn-ghost:hover { border-color: var(--blue); color: var(--blue-dark); }
+.btn-danger { background: #ffffff; color: var(--red); border-color: var(--red); }
+
+/* ---------- weekend list ---------- */
+.day-group { margin-bottom: 20px; }
+.day-group h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #000000;
+  margin: 0 0 6px;
+}
 .fixture-row {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  padding: 9px 4px;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--grey-border);
   flex-wrap: wrap;
 }
 .fixture-row .ko { font-weight: 800; min-width: 52px; }
@@ -173,7 +278,7 @@ h3 { margin: 0 0 12px; }
 .fixture-row .meta { color: var(--grey-text); margin-left: auto; }
 .no-fixtures { color: var(--grey-text); }
 
-/* Month-end */
+/* ---------- month-end ---------- */
 .month-row {
   display: flex;
   gap: 10px;
@@ -188,11 +293,12 @@ h3 { margin: 0 0 12px; }
 #booking-form input[type="date"] {
   font: inherit;
   padding: 9px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #fff;
+  border: 1.5px solid var(--grey-border);
+  border-radius: 10px;
+  background: #ffffff;
   width: 100%;
 }
+.month-row select { width: auto; min-width: 200px; }
 table.summary {
   width: 100%;
   border-collapse: collapse;
@@ -201,15 +307,19 @@ table.summary {
 table.summary th,
 table.summary td {
   text-align: left;
-  padding: 8px 6px;
-  border-bottom: 1px solid var(--border);
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--grey-border);
 }
-table.summary th { background: var(--row-bg); }
+table.summary th {
+  background: var(--blue);
+  color: #000000;
+  font-weight: 800;
+}
 table.summary td.num, table.summary th.num { text-align: right; }
-table.summary tr.totals td { font-weight: 800; border-top: 2px solid var(--black); }
+table.summary tr.totals td { font-weight: 800; border-top: 2px solid #000000; }
 .tbc { color: var(--grey-text); }
 
-/* Forms / modals */
+/* ---------- forms / modals ---------- */
 .modal {
   position: fixed;
   inset: 0;
@@ -223,13 +333,20 @@ table.summary tr.totals td { font-weight: 800; border-top: 2px solid var(--black
 }
 .modal[hidden] { display: none; }
 .modal-card {
-  background: #fff;
+  background: #ffffff;
   border-radius: 12px;
   padding: 20px;
   width: 100%;
   max-width: 520px;
   border: 0;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+.modal-card h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 0 0 14px;
 }
 #booking-form label {
   display: block;
@@ -251,11 +368,16 @@ table.summary tr.totals td { font-weight: 800; border-top: 2px solid var(--black
 }
 .price-line { font-weight: 700; color: var(--blue-dark); margin: 0 0 12px; }
 
-@media (max-width: 860px) {
-  .board { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 520px) {
-  .board { grid-template-columns: 1fr; }
+  .display-heading { font-size: 2.1rem; }
+  .day-heading { font-size: 1.65rem; }
+  .subtitle { font-size: 0.9rem; letter-spacing: 0.2em; }
+  .day-card { min-width: 88px; }
+  .day-card .dc-num { font-size: 2rem; }
+  .pitch-slots { gap: 10px; padding: 12px; }
+  .pitch-head { padding: 12px 14px; }
+  .pitch-head .pitch-name { font-size: 1.25rem; }
+  .pitch-head .pitch-rate { font-size: 1.05rem; }
   .form-row { grid-template-columns: 1fr; }
   .fixture-row .meta { margin-left: 0; }
 }

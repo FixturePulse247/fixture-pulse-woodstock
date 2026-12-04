@@ -4,41 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fixture Pulse 24/7 — Woodstock Pitch Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <header class="site-header">
   <img src="assets/logo.png" alt="Fixture Pulse 24/7 — every fixture. every change." class="logo" width="527" height="94">
-  <nav class="site-nav">
-    <a href="#board-section">Booking board</a>
-    <a href="#weekend">This weekend</a>
-    <a href="#monthend">Month-end</a>
-  </nav>
 </header>
 
 <main>
-  <section id="board-section" aria-label="Booking board">
-    <div class="section-head">
-      <h2>Booking board</h2>
+  <section id="board-section" aria-label="Pitch bookings">
+    <h1 class="display-heading">Pitch bookings</h1>
+    <p class="subtitle"><span aria-hidden="true">&#9917;</span> Woodstock &middot; Sittingbourne Youth</p>
+
+    <div id="day-strip" class="day-strip" aria-label="Choose a day"></div>
+
+    <div class="other-date">
+      <label for="board-date">Or any other date:</label>
+      <input id="board-date" type="date" aria-label="Choose any other date">
+    </div>
+
+    <div class="new-booking-row">
       <button id="new-booking-btn" class="btn btn-primary" type="button">New booking</button>
     </div>
-    <div class="day-picker">
-      <button id="prev-day" class="btn btn-ghost" type="button" aria-label="Previous day">&lsaquo;</button>
-      <input id="board-date" type="date" aria-label="Choose a day">
-      <button id="next-day" class="btn btn-ghost" type="button" aria-label="Next day">&rsaquo;</button>
-      <button id="today-btn" class="btn btn-ghost" type="button">Today</button>
-      <span id="board-date-label" class="date-label"></span>
-    </div>
+
+    <h2 id="board-day-heading" class="day-heading"></h2>
     <div id="board" class="board"></div>
   </section>
 
   <section id="weekend" aria-label="This weekend at Woodstock">
-    <h2>This weekend at Woodstock</h2>
+    <h2 class="display-heading">This weekend at Woodstock</h2>
     <div id="weekend-list"></div>
   </section>
 
   <section id="monthend" aria-label="Month-end for Woodstock">
-    <h2>Month-end — for Woodstock</h2>
+    <h2 class="display-heading">Month-end &mdash; for Woodstock</h2>
     <div class="month-row">
       <label for="month-select">Month</label>
       <select id="month-select"></select>

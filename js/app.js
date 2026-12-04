@@ -132,50 +132,90 @@
     d.setDate(d.getDate() + add);
     return d;
   }
+  var STRIP_DAYS = 14; // day cards shown, starting at the upcoming Saturday
+  function renderDayStrip() {
+    var strip = $("day-strip");
+    strip.innerHTML = "";
+    var start = comingSaturday();
+    var selStr = iso(selectedDate);
+    for (var i = 0; i < STRIP_DAYS; i++) {
+      var d = new Date(start);
+      d.setDate(start.getDate() + i);
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "day-card" + (iso(d) === selStr ? " selected" : "");
+      card.setAttribute("aria-pressed", iso(d) === selStr ? "true" : "false");
+      var dow = document.createElement("span");
+      dow.className = "dc-dow";
+      dow.textContent = d.toLocaleDateString("en-GB", { weekday: "short" }).toUpperCase();
+      var num = document.createElement("span");
+      num.className = "dc-num";
+      num.textContent = String(d.getDate());
+      var mon = document.createElement("span");
+      mon.className = "dc-mon";
+      mon.textContent = d.toLocaleDateString("en-GB", { month: "short" }).toUpperCase();
+      card.appendChild(dow);
+      card.appendChild(num);
+      card.appendChild(mon);
+      card.addEventListener("click", (function (day) {
+        return function () {
+          selectedDate = day;
+          renderBoard();
+        };
+      })(d));
+      strip.appendChild(card);
+    }
+  }
+  function bookingCovering(pitchBookings, slotMin) {
+    for (var j = 0; j < pitchBookings.length; j++) {
+      var b = pitchBookings[j];
+      if (b.startMin != null && slotMin >= b.startMin && slotMin < b.startMin + b.durationMin) return b;
+    }
+    return null;
+  }
   function renderBoard() {
     var dateStr = iso(selectedDate);
     $("board-date").value = dateStr;
-    $("board-date-label").textContent = fmtDateLong(selectedDate);
+    $("board-day-heading").textContent =
+      selectedDate.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+    renderDayStrip();
     var board = $("board");
     board.innerHTML = "";
     var todays = bookingsForDate(dateStr);
     PITCHES.forEach(function (p) {
-      var col = document.createElement("div");
-      col.className = "pitch-col";
+      var rate = rateFor(p.n);
+      var section = document.createElement("div");
+      section.className = "pitch-section";
       var head = document.createElement("div");
       head.className = "pitch-head";
-      head.innerHTML = "";
-      head.appendChild(document.createTextNode(p.name));
-      var sm = document.createElement("small");
-      sm.textContent = p.size;
-      head.appendChild(sm);
-      col.appendChild(head);
+      var name = document.createElement("span");
+      name.className = "pitch-name";
+      name.textContent = p.name;
+      var pr = document.createElement("span");
+      pr.className = "pitch-rate";
+      pr.textContent = p.size.toUpperCase() + " \u00B7 " +
+        (rate != null ? gbp(rate) + " NET" : "Price TBC");
+      head.appendChild(name);
+      head.appendChild(pr);
+      section.appendChild(head);
       var slots = document.createElement("div");
       slots.className = "pitch-slots";
       var pitchBookings = todays.filter(function (b) {
         return b.pitch === p.n && b.startMin != null;
       }).sort(function (a, b) { return a.startMin - b.startMin; });
-      var coveredUntil = -1;
       for (var i = 0; i < SLOT_COUNT; i++) {
         var slotMin = SLOT_START + i * SLOT_MIN;
-        if (slotMin < coveredUntil) continue;
-        var b = null;
-        for (var j = 0; j < pitchBookings.length; j++) {
-          if (pitchBookings[j].startMin === slotMin) { b = pitchBookings[j]; break; }
-        }
+        var b = bookingCovering(pitchBookings, slotMin);
         if (b) {
-          var span = Math.max(1, Math.min(Math.ceil(b.durationMin / SLOT_MIN), SLOT_COUNT - i));
-          coveredUntil = slotMin + span * SLOT_MIN;
           var blk = document.createElement("button");
           blk.type = "button";
           blk.className = "slot booked" + (b.source === "manual" ? " manual" : "");
-          blk.style.gridRow = (i + 1) + " / span " + span;
           var t1 = document.createElement("span");
           t1.className = "slot-team";
           t1.textContent = b.team;
           var t2 = document.createElement("span");
           t2.className = "slot-time";
-          t2.textContent = fmtMin(b.startMin) + "–" + fmtMin(Math.min(b.startMin + b.durationMin, SLOT_END));
+          t2.textContent = fmtMin(slotMin);
           blk.appendChild(t1);
           blk.appendChild(t2);
           blk.addEventListener("click", (function (booking) {
@@ -186,16 +226,22 @@
           var free = document.createElement("button");
           free.type = "button";
           free.className = "slot";
-          free.style.gridRow = (i + 1);
-          free.textContent = fmtMin(slotMin);
+          var f1 = document.createElement("span");
+          f1.className = "slot-time";
+          f1.textContent = fmtMin(slotMin);
+          var f2 = document.createElement("span");
+          f2.className = "slot-state";
+          f2.textContent = "Free";
+          free.appendChild(f1);
+          free.appendChild(f2);
           free.addEventListener("click", (function (pitchNum, start) {
             return function () { openBookingForm({ pitch: pitchNum, date: dateStr, start: start }); };
           })(p.n, fmtMin(slotMin)));
           slots.appendChild(free);
         }
       }
-      col.appendChild(slots);
-      board.appendChild(col);
+      section.appendChild(slots);
+      board.appendChild(section);
     });
   }
 
@@ -488,18 +534,6 @@
   function init() {
     loadManual();
     selectedDate = comingSaturday();
-    $("prev-day").addEventListener("click", function () {
-      selectedDate.setDate(selectedDate.getDate() - 1);
-      renderBoard();
-    });
-    $("next-day").addEventListener("click", function () {
-      selectedDate.setDate(selectedDate.getDate() + 1);
-      renderBoard();
-    });
-    $("today-btn").addEventListener("click", function () {
-      selectedDate = new Date();
-      renderBoard();
-    });
     $("board-date").addEventListener("change", function (e) {
       if (e.target.value) {
         selectedDate = parseISO(e.target.value);
