@@ -92,6 +92,9 @@
   function fmtDateShort(d) {
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
+  function fmtDateShortWeek(d) {
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(",", "");
+  }
   function fmtTime(d) {
     return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   }
@@ -382,7 +385,7 @@
     weeks.forEach(function (w) {
       var opt = document.createElement("option");
       opt.value = w;
-      opt.textContent = fmtDateLong(parseISO(w));
+      opt.textContent = fmtDateShortWeek(parseISO(w));
       sel.appendChild(opt);
     });
     if (weeks.length) {

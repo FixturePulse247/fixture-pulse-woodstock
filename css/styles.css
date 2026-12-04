@@ -291,12 +291,16 @@ section:first-child { margin-top: 12px; }
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-.month-row.stacked { align-items: flex-end; }
+.month-row.stacked { align-items: flex-end; flex-wrap: nowrap; }
 .month-row.stacked .field {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
+.month-row.stacked .field select { width: 100%; min-width: 0; }
+.month-row.stacked .btn { flex-shrink: 0; }
 .month-row label { font-weight: 700; }
 .month-row select,
 #booking-form select,
