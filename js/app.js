@@ -817,8 +817,33 @@
       }).join("");
     });
   }
+  /* Stay logged in for 5 minutes of activity; after 5 minutes idle the
+     password screen comes back. The timestamp lives in sessionStorage
+     (per tab), so closing the tab always logs out. */
+  var IDLE_MS = 5 * 60 * 1000;
+  var IDLE_CHECK_MS = 30 * 1000;
+  var initialised = false;
+  function authTs() {
+    try {
+      var t = parseInt(sessionStorage.getItem("fp-auth-at") || "0", 10);
+      return isNaN(t) ? 0 : t;
+    } catch (e) { return 0; }
+  }
   function authed() {
-    try { return sessionStorage.getItem("fp-auth") === "1"; } catch (e) { return false; }
+    var t = authTs();
+    return t > 0 && (Date.now() - t) < IDLE_MS;
+  }
+  function bumpActivity() {
+    if (!authed()) return;
+    try { sessionStorage.setItem("fp-auth-at", String(Date.now())); } catch (e) {}
+  }
+  function lock() {
+    try { sessionStorage.removeItem("fp-auth-at"); } catch (e) {}
+    $("gate-password").value = "";
+    $("gate-error").textContent = "Logged out after 5 minutes without activity \u2014 enter the password again.";
+    $("gate-error").hidden = false;
+    $("gate").hidden = false;
+    $("gate-password").focus();
   }
   function initGate() {
     var gate = $("gate");
@@ -833,9 +858,9 @@
       }
       sha256hex(val).then(function (hex) {
         if (hex === SITE_PASSWORD_HASH) {
-          try { sessionStorage.setItem("fp-auth", "1"); } catch (e) {}
+          try { sessionStorage.setItem("fp-auth-at", String(Date.now())); } catch (e) {}
           gate.hidden = true;
-          init();
+          if (!initialised) { init(); } else { fetchShared(); }
         } else {
           $("gate-error").textContent = "Wrong password — try again.";
           $("gate-error").hidden = false;
@@ -865,6 +890,14 @@
   function init() {
     if (!authed()) { initGate(); return; }
     $("gate").hidden = true;
+    initialised = true;
+    ["click", "keydown", "touchstart", "wheel"].forEach(function (ev) {
+      document.addEventListener(ev, bumpActivity, { passive: true });
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) bumpActivity();
+    });
+    setInterval(function () { if ($("gate").hidden && !authed()) lock(); }, IDLE_CHECK_MS);
     loadManual();
     fetchShared();
     setInterval(fetchShared, SB_REFRESH_MS);
