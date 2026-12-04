@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: fixture-pulse-woodstock
+    env: static
+    staticPublishPath: .

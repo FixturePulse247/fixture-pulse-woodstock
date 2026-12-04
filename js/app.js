@@ -1,0 +1,574 @@
+/* Fixture Pulse 24/7 — Woodstock Pitch Booking
+   Static site. Data comes from data/fixtures.json (built from the
+   Sittingbourne Youth workbook). Manual bookings are kept in this
+   browser's localStorage. U16 Red is always excluded. */
+(function () {
+  "use strict";
+
+  var SLOT_START = 9 * 60 + 30; // 09:30
+  var SLOT_END = 16 * 60;       // 16:00
+  var SLOT_MIN = 30;
+  var SLOT_COUNT = (SLOT_END - SLOT_START) / SLOT_MIN; // 13
+  var FIXTURE_MIN = 90; // a workbook fixture blocks its pitch for 90 minutes
+  var LS_KEY = "fp-manual-bookings-v1";
+  var U16_MSG = "U16 Red is excluded from the Woodstock Pitch Booking System and can't be booked.";
+
+  var TEAMS = [
+    "U7 Red", "U8 Black", "U8 Red", "U9 Yellow", "U10 Black", "U10 Blue",
+    "U10 Green", "U10 Grey", "U10 Orange", "U10 Red", "U10 Yellow",
+    "U10 (L) Red", "U11 Blue", "U11 Red", "U11 Yellow", "U11 (L) Red",
+    "U12 Green", "U12 Red", "U12 White", "U12 Yellow", "U13 Black",
+    "U13 Red", "U13 (L) Red", "U14 Black", "U14 Red", "U15 Red",
+    "U18 Prem", "U18 Red"
+  ];
+
+  var PITCHES = [
+    { n: 1, name: "Main Pitch", size: "11v11" },
+    { n: 2, name: "Pitch 2", size: "9v9" },
+    { n: 3, name: "Pitch 3", size: "11v11" },
+    { n: 4, name: "Pitch 4", size: "7v7" },
+    { n: 5, name: "Pitch 5", size: "5v5" },
+    { n: 6, name: "Pitch 6", size: "3v3" }
+  ];
+
+  var data = null;          // fixtures.json contents
+  var manual = [];          // manual bookings from localStorage
+  var selectedDate = null;  // Date object for the board
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function toMin(hhmm) {
+    if (!hhmm) return null;
+    var p = hhmm.split(":");
+    return parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+  }
+  function fmtMin(m) {
+    return String(Math.floor(m / 60)).padStart(2, "0") + ":" +
+           String(m % 60).padStart(2, "0");
+  }
+  function iso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+           "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function parseISO(s) {
+    var p = s.split("-");
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+  function fmtDateLong(d) {
+    return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function fmtDateShort(d) {
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function gbp(n) { return "\u00A3" + Number(n).toFixed(2); }
+  function isU16(name) {
+    return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "") === "u16red";
+  }
+  function pitchByNum(n) {
+    for (var i = 0; i < PITCHES.length; i++) if (PITCHES[i].n === n) return PITCHES[i];
+    return null;
+  }
+  function pitchLabel(n) {
+    if (!n) return "To confirm";
+    var p = pitchByNum(n);
+    return p ? p.name : "Pitch " + n;
+  }
+  function rateFor(n) {
+    if (data && data.ratesNet && data.ratesNet[String(n)] != null) return data.ratesNet[String(n)];
+    var p = pitchByNum(n);
+    return p ? { 1: 100, 2: 50, 3: 55, 4: 45, 5: 40, 6: 20 }[n] : null;
+  }
+  function loadManual() {
+    try { manual = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }
+    catch (e) { manual = []; }
+    if (!Array.isArray(manual)) manual = [];
+  }
+  function saveManual() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(manual)); } catch (e) {}
+  }
+
+  /* ---------- unified bookings ---------- */
+  function allBookings() {
+    var out = [];
+    (data.fixtures || []).forEach(function (f) {
+      out.push({
+        id: f.id, date: f.date, team: f.team, manager: f.manager || "",
+        size: f.size || "", pitch: f.pitch, ko: f.ko,
+        startMin: toMin(f.ko), durationMin: FIXTURE_MIN,
+        priceNet: f.priceNet, source: "fixture", notes: "",
+        opposition: f.opposition || ""
+      });
+    });
+    manual.forEach(function (m) {
+      out.push({
+        id: m.id, date: m.date, team: m.team, manager: "", size: "",
+        pitch: m.pitch, ko: m.start, startMin: toMin(m.start),
+        durationMin: m.durationMin, priceNet: rateFor(m.pitch),
+        source: "manual", notes: m.notes || "", opposition: ""
+      });
+    });
+    return out;
+  }
+  function bookingsForDate(dateStr) {
+    return allBookings().filter(function (b) { return b.date === dateStr; });
+  }
+  function overlaps(aStart, aDur, bStart, bDur) {
+    return aStart < bStart + bDur && bStart < aStart + aDur;
+  }
+  function findClash(dateStr, pitch, startMin, durationMin, ignoreId) {
+    var list = bookingsForDate(dateStr).filter(function (b) {
+      return b.pitch === pitch && b.startMin != null && b.id !== ignoreId;
+    });
+    for (var i = 0; i < list.length; i++) {
+      if (overlaps(startMin, durationMin, list[i].startMin, list[i].durationMin)) return list[i];
+    }
+    return null;
+  }
+
+  /* ---------- board ---------- */
+  function comingSaturday() {
+    var d = new Date();
+    var add = (6 - d.getDay() + 7) % 7; // days until Saturday
+    d.setDate(d.getDate() + add);
+    return d;
+  }
+  function renderBoard() {
+    var dateStr = iso(selectedDate);
+    $("board-date").value = dateStr;
+    $("board-date-label").textContent = fmtDateLong(selectedDate);
+    var board = $("board");
+    board.innerHTML = "";
+    var todays = bookingsForDate(dateStr);
+    PITCHES.forEach(function (p) {
+      var col = document.createElement("div");
+      col.className = "pitch-col";
+      var head = document.createElement("div");
+      head.className = "pitch-head";
+      head.innerHTML = "";
+      head.appendChild(document.createTextNode(p.name));
+      var sm = document.createElement("small");
+      sm.textContent = p.size;
+      head.appendChild(sm);
+      col.appendChild(head);
+      var slots = document.createElement("div");
+      slots.className = "pitch-slots";
+      var pitchBookings = todays.filter(function (b) {
+        return b.pitch === p.n && b.startMin != null;
+      }).sort(function (a, b) { return a.startMin - b.startMin; });
+      var coveredUntil = -1;
+      for (var i = 0; i < SLOT_COUNT; i++) {
+        var slotMin = SLOT_START + i * SLOT_MIN;
+        if (slotMin < coveredUntil) continue;
+        var b = null;
+        for (var j = 0; j < pitchBookings.length; j++) {
+          if (pitchBookings[j].startMin === slotMin) { b = pitchBookings[j]; break; }
+        }
+        if (b) {
+          var span = Math.max(1, Math.min(Math.ceil(b.durationMin / SLOT_MIN), SLOT_COUNT - i));
+          coveredUntil = slotMin + span * SLOT_MIN;
+          var blk = document.createElement("button");
+          blk.type = "button";
+          blk.className = "slot booked" + (b.source === "manual" ? " manual" : "");
+          blk.style.gridRow = (i + 1) + " / span " + span;
+          var t1 = document.createElement("span");
+          t1.className = "slot-team";
+          t1.textContent = b.team;
+          var t2 = document.createElement("span");
+          t2.className = "slot-time";
+          t2.textContent = fmtMin(b.startMin) + "–" + fmtMin(Math.min(b.startMin + b.durationMin, SLOT_END));
+          blk.appendChild(t1);
+          blk.appendChild(t2);
+          blk.addEventListener("click", (function (booking) {
+            return function () { showDetails(booking); };
+          })(b));
+          slots.appendChild(blk);
+        } else {
+          var free = document.createElement("button");
+          free.type = "button";
+          free.className = "slot";
+          free.style.gridRow = (i + 1);
+          free.textContent = fmtMin(slotMin);
+          free.addEventListener("click", (function (pitchNum, start) {
+            return function () { openBookingForm({ pitch: pitchNum, date: dateStr, start: start }); };
+          })(p.n, fmtMin(slotMin)));
+          slots.appendChild(free);
+        }
+      }
+      col.appendChild(slots);
+      board.appendChild(col);
+    });
+  }
+
+  /* ---------- weekend list ---------- */
+  function renderWeekend() {
+    var sat = comingSaturday();
+    var sun = new Date(sat);
+    sun.setDate(sun.getDate() + 1);
+    var wrap = $("weekend-list");
+    wrap.innerHTML = "";
+    [sat, sun].forEach(function (d) {
+      var group = document.createElement("div");
+      group.className = "day-group";
+      var h = document.createElement("h3");
+      h.textContent = fmtDateLong(d);
+      group.appendChild(h);
+      var list = bookingsForDate(iso(d)).filter(function (b) { return b.source === "fixture"; })
+        .sort(function (a, b) { return (a.startMin == null ? 9999 : a.startMin) - (b.startMin == null ? 9999 : b.startMin); });
+      if (!list.length) {
+        var none = document.createElement("p");
+        none.className = "no-fixtures";
+        none.textContent = "No fixtures.";
+        group.appendChild(none);
+      }
+      list.forEach(function (b) {
+        var row = document.createElement("div");
+        row.className = "fixture-row";
+        var ko = document.createElement("span");
+        ko.className = "ko";
+        ko.textContent = b.ko || "TBC";
+        var team = document.createElement("span");
+        team.className = "team";
+        team.textContent = b.team;
+        var pitch = document.createElement("span");
+        pitch.className = "pitch";
+        pitch.textContent = pitchLabel(b.pitch);
+        var meta = document.createElement("span");
+        meta.className = "meta";
+        var bits = [];
+        if (b.size) bits.push(b.size);
+        if (b.manager) bits.push(b.manager);
+        meta.textContent = bits.join("  ·  ");
+        row.appendChild(ko);
+        row.appendChild(team);
+        row.appendChild(pitch);
+        row.appendChild(meta);
+        group.appendChild(row);
+      });
+      wrap.appendChild(group);
+    });
+  }
+
+  /* ---------- month-end ---------- */
+  function monthsInData() {
+    var set = {};
+    allBookings().forEach(function (b) { set[b.date.slice(0, 7)] = true; });
+    return Object.keys(set).sort();
+  }
+  function monthRows(yearMonth) {
+    var rows = allBookings().filter(function (b) {
+      return b.date.slice(0, 7) === yearMonth && b.ko != null;
+    }).sort(function (a, b) {
+      return (a.date + (a.ko || "")).localeCompare(b.date + (b.ko || ""));
+    });
+    return rows;
+  }
+  function renderMonthEnd() {
+    var sel = $("month-select");
+    var months = monthsInData();
+    var current = sel.value;
+    sel.innerHTML = "";
+    months.forEach(function (m) {
+      var opt = document.createElement("option");
+      opt.value = m;
+      var parts = m.split("-");
+      var d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1);
+      opt.textContent = d.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+      sel.appendChild(opt);
+    });
+    if (months.length) {
+      var nowYm = iso(new Date()).slice(0, 7);
+      sel.value = (current && months.indexOf(current) !== -1) ? current
+        : (months.indexOf(nowYm) !== -1 ? nowYm : months[months.length - 1]);
+    }
+    renderMonthTable();
+  }
+  function renderMonthTable() {
+    var ym = $("month-select").value;
+    var wrap = $("month-summary");
+    wrap.innerHTML = "";
+    if (!ym) { wrap.textContent = "No bookings."; return; }
+    var rows = monthRows(ym);
+    var priced = rows.filter(function (r) { return r.priceNet != null; });
+    var unpriced = rows.filter(function (r) { return r.priceNet == null; });
+    var table = document.createElement("table");
+    table.className = "summary";
+    var thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>Date</th><th>Kick-off</th><th>Team</th><th>Pitch</th>" +
+      "<th class=\"num\">Price</th><th class=\"num\">VAT</th><th class=\"num\">Line total</th></tr>";
+    table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    priced.forEach(function (r) {
+      var vat = Math.round(r.priceNet * 0.2 * 100) / 100;
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + fmtDateShort(parseISO(r.date)) + "</td><td>" + (r.ko || "TBC") + "</td>" +
+        "<td></td><td>" + pitchLabel(r.pitch) + "</td>" +
+        "<td class=\"num\">" + gbp(r.priceNet) + "</td><td class=\"num\">" + gbp(vat) + "</td>" +
+        "<td class=\"num\">" + gbp(r.priceNet + vat) + "</td>";
+      tr.children[2].textContent = r.team;
+      tbody.appendChild(tr);
+    });
+    unpriced.forEach(function (r) {
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + fmtDateShort(parseISO(r.date)) + "</td><td>" + (r.ko || "TBC") + "</td>" +
+        "<td></td><td class=\"tbc\">To confirm</td>" +
+        "<td class=\"num tbc\">\u2014</td><td class=\"num tbc\">\u2014</td><td class=\"num tbc\">\u2014</td>";
+      tr.children[2].textContent = r.team;
+      tbody.appendChild(tr);
+    });
+    var net = priced.reduce(function (s, r) { return s + r.priceNet; }, 0);
+    var vatTot = Math.round(net * 0.2 * 100) / 100;
+    var tot = document.createElement("tr");
+    tot.className = "totals";
+    tot.innerHTML = "<td colspan=\"4\">Total (" + priced.length + " bookings)</td>" +
+      "<td class=\"num\">" + gbp(net) + "</td><td class=\"num\">" + gbp(vatTot) + "</td>" +
+      "<td class=\"num\">" + gbp(net + vatTot) + "</td>";
+    tbody.appendChild(tot);
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
+  function downloadMonthPdf() {
+    var ym = $("month-select").value;
+    if (!ym || !window.jspdf) return;
+    var parts = ym.split("-");
+    var monthName = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, 1)
+      .toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+    var rows = monthRows(ym);
+    var priced = rows.filter(function (r) { return r.priceNet != null; });
+    var unpriced = rows.filter(function (r) { return r.priceNet == null; });
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(16);
+    doc.text("Woodstock Pitch Hire \u2014 " + monthName, 14, 18);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.text("Sittingbourne Youth FC", 14, 25);
+    var body = priced.map(function (r) {
+      var vat = Math.round(r.priceNet * 0.2 * 100) / 100;
+      return [fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team,
+        pitchLabel(r.pitch), gbp(r.priceNet), gbp(vat), gbp(r.priceNet + vat)];
+    });
+    unpriced.forEach(function (r) {
+      body.push([fmtDateShort(parseISO(r.date)), r.ko || "TBC", r.team, "To confirm", "\u2014", "\u2014", "\u2014"]);
+    });
+    doc.autoTable({
+      startY: 31,
+      head: [["Date", "Kick-off", "Team", "Pitch", "Price", "VAT", "Line total"]],
+      body: body,
+      styles: { fontSize: 10 },
+      headStyles: { fillColor: [0, 165, 255] },
+      columnStyles: { 4: { halign: "right" }, 5: { halign: "right" }, 6: { halign: "right" } }
+    });
+    var net = priced.reduce(function (s, r) { return s + r.priceNet; }, 0);
+    var vatTot = Math.round(net * 0.2 * 100) / 100;
+    var y = doc.lastAutoTable.finalY + 10;
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.text("Net total: " + gbp(net), 14, y);
+    doc.text("VAT (20%): " + gbp(vatTot), 14, y + 7);
+    doc.text("Total: " + gbp(net + vatTot), 14, y + 14);
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.text("Prices net, VAT at 20%. Generated " + fmtDateLong(new Date()) + ".", 14, y + 24);
+    doc.save("woodstock-pitch-hire-" + ym + ".pdf");
+  }
+
+  /* ---------- modals ---------- */
+  function showModal(id) { $(id).hidden = false; }
+  function hideModal(id) { $(id).hidden = true; }
+  function showClash(title, text) {
+    $("clash-title").textContent = title;
+    $("clash-text").textContent = text;
+    showModal("clash-modal");
+  }
+
+  function fillTeamSelect() {
+    var sel = $("f-team");
+    sel.innerHTML = "";
+    TEAMS.forEach(function (t) {
+      var opt = document.createElement("option");
+      opt.value = t;
+      opt.textContent = t;
+      sel.appendChild(opt);
+    });
+    var other = document.createElement("option");
+    other.value = "__other";
+    other.textContent = "Other \u2014 type a new team";
+    sel.appendChild(other);
+  }
+  function fillPitchSelect() {
+    var sel = $("f-pitch");
+    sel.innerHTML = "";
+    PITCHES.forEach(function (p) {
+      var opt = document.createElement("option");
+      opt.value = p.n;
+      opt.textContent = p.name + " (" + p.size + ")";
+      sel.appendChild(opt);
+    });
+  }
+  function fillStartSelect() {
+    var sel = $("f-start");
+    sel.innerHTML = "";
+    for (var m = SLOT_START; m < SLOT_END; m += SLOT_MIN) {
+      var opt = document.createElement("option");
+      opt.value = fmtMin(m);
+      opt.textContent = fmtMin(m);
+      sel.appendChild(opt);
+    }
+  }
+  function updatePriceLine() {
+    var n = parseInt($("f-pitch").value, 10);
+    var rate = rateFor(n);
+    $("f-price").textContent = rate != null
+      ? "Pitch price: " + gbp(rate) + " + VAT (" + gbp(rate * 1.2) + " total)"
+      : "Pitch price: to confirm";
+  }
+  function openBookingForm(prefill) {
+    fillTeamSelect();
+    fillPitchSelect();
+    fillStartSelect();
+    $("f-team-other-wrap").hidden = true;
+    $("f-team-other").value = "";
+    $("f-notes").value = "";
+    if (prefill) {
+      if (prefill.pitch) $("f-pitch").value = String(prefill.pitch);
+      if (prefill.date) $("f-date").value = prefill.date;
+      if (prefill.start) $("f-start").value = prefill.start;
+    } else {
+      $("f-date").value = iso(selectedDate);
+      $("f-start").value = "10:00";
+    }
+    updatePriceLine();
+    showModal("booking-modal");
+  }
+  function teamFromForm() {
+    if ($("f-team").value === "__other") return $("f-team-other").value.trim();
+    return $("f-team").value;
+  }
+
+  function showDetails(b) {
+    $("details-title").textContent = b.team + " — " + fmtDateShort(parseISO(b.date));
+    var body = $("details-body");
+    body.innerHTML = "";
+    var lines = [
+      ["Pitch", pitchLabel(b.pitch)],
+      ["Time", (b.ko || "TBC") + (b.startMin != null ? "–" + fmtMin(Math.min(b.startMin + b.durationMin, SLOT_END)) : "")],
+      ["Price", b.priceNet != null ? gbp(b.priceNet) + " + VAT" : "To confirm"]
+    ];
+    if (b.manager) lines.push(["Manager", b.manager]);
+    if (b.size) lines.push(["Format", b.size]);
+    if (b.notes) lines.push(["Notes", b.notes]);
+    if (b.source === "fixture") lines.push(["Source", "Spreadsheet"]);
+    lines.forEach(function (kv) {
+      var p = document.createElement("p");
+      var strong = document.createElement("strong");
+      strong.textContent = kv[0] + ": ";
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(kv[1]));
+      body.appendChild(p);
+    });
+    var cancelBtn = $("details-cancel-booking");
+    if (b.source === "manual") {
+      cancelBtn.hidden = false;
+      cancelBtn.onclick = function () {
+        manual = manual.filter(function (m) { return m.id !== b.id; });
+        saveManual();
+        hideModal("details-modal");
+        renderBoard();
+        renderMonthTable();
+      };
+    } else {
+      cancelBtn.hidden = true;
+      cancelBtn.onclick = null;
+    }
+    showModal("details-modal");
+  }
+
+  /* ---------- wire up ---------- */
+  function init() {
+    loadManual();
+    selectedDate = comingSaturday();
+    $("prev-day").addEventListener("click", function () {
+      selectedDate.setDate(selectedDate.getDate() - 1);
+      renderBoard();
+    });
+    $("next-day").addEventListener("click", function () {
+      selectedDate.setDate(selectedDate.getDate() + 1);
+      renderBoard();
+    });
+    $("today-btn").addEventListener("click", function () {
+      selectedDate = new Date();
+      renderBoard();
+    });
+    $("board-date").addEventListener("change", function (e) {
+      if (e.target.value) {
+        selectedDate = parseISO(e.target.value);
+        renderBoard();
+      }
+    });
+    $("new-booking-btn").addEventListener("click", function () { openBookingForm(null); });
+    $("booking-close").addEventListener("click", function () { hideModal("booking-modal"); });
+    $("booking-modal").addEventListener("click", function (e) {
+      if (e.target === $("booking-modal")) hideModal("booking-modal");
+    });
+    $("clash-ok").addEventListener("click", function () { hideModal("clash-modal"); });
+    $("details-close").addEventListener("click", function () { hideModal("details-modal"); });
+    $("f-team").addEventListener("change", function () {
+      var other = $("f-team").value === "__other";
+      $("f-team-other-wrap").hidden = !other;
+      if (other) $("f-team-other").focus();
+    });
+    $("f-pitch").addEventListener("change", updatePriceLine);
+    $("month-select").addEventListener("change", renderMonthTable);
+    $("download-pdf").addEventListener("click", downloadMonthPdf);
+    $("booking-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var team = teamFromForm();
+      if (!team) { showClash("Cannot book", "Choose a team first."); return; }
+      if (isU16(team)) { showClash("Cannot book", U16_MSG); return; }
+      var pitch = parseInt($("f-pitch").value, 10);
+      var dateStr = $("f-date").value;
+      var start = $("f-start").value;
+      var startMin = toMin(start);
+      var durationMin = parseInt($("f-length").value, 10);
+      if (!dateStr || startMin == null || startMin < SLOT_START ||
+          startMin + durationMin > SLOT_END) {
+        showClash("Cannot book", "Bookings run 09:30–16:00 in 30-minute slots.");
+        return;
+      }
+      var clash = findClash(dateStr, pitch, startMin, durationMin, null);
+      if (clash) {
+        showClash("Pitch clash",
+          pitchLabel(pitch) + " is already booked at " + fmtMin(clash.startMin) +
+          " on " + fmtDateLong(parseISO(dateStr)) + " (" + clash.team + ").");
+        return;
+      }
+      manual.push({
+        id: "manual-" + Date.now(),
+        team: team, pitch: pitch, date: dateStr, start: start,
+        durationMin: durationMin, notes: $("f-notes").value.trim()
+      });
+      saveManual();
+      hideModal("booking-modal");
+      selectedDate = parseISO(dateStr);
+      renderBoard();
+      renderMonthEnd();
+    });
+
+    fetch("data/fixtures.json").then(function (r) {
+      if (!r.ok) throw new Error("fixtures.json not found");
+      return r.json();
+    }).then(function (json) {
+      data = json;
+      renderBoard();
+      renderWeekend();
+      renderMonthEnd();
+    }).catch(function () {
+      $("board").innerHTML = "<p>Could not load the fixture data. " +
+        "Serve this folder over HTTP (for example: python3 -m http.server) " +
+        "and reload.</p>";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

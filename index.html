@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture Pulse 24/7 — Woodstock Pitch Booking</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <img src="assets/logo.png" alt="Fixture Pulse 24/7 — every fixture. every change." class="logo" width="527" height="94">
+  <nav class="site-nav">
+    <a href="#board">Booking board</a>
+    <a href="#weekend">This weekend</a>
+    <a href="#monthend">Month-end</a>
+  </nav>
+</header>
+
+<main>
+  <section id="board" aria-label="Booking board">
+    <div class="section-head">
+      <h2>Booking board</h2>
+      <button id="new-booking-btn" class="btn btn-primary" type="button">New booking</button>
+    </div>
+    <div class="day-picker">
+      <button id="prev-day" class="btn btn-ghost" type="button" aria-label="Previous day">&lsaquo;</button>
+      <input id="board-date" type="date" aria-label="Choose a day">
+      <button id="next-day" class="btn btn-ghost" type="button" aria-label="Next day">&rsaquo;</button>
+      <button id="today-btn" class="btn btn-ghost" type="button">Today</button>
+      <span id="board-date-label" class="date-label"></span>
+    </div>
+    <div id="board" class="board"></div>
+  </section>
+
+  <section id="weekend" aria-label="This weekend at Woodstock">
+    <h2>This weekend at Woodstock</h2>
+    <div id="weekend-list"></div>
+  </section>
+
+  <section id="monthend" aria-label="Month-end for Woodstock">
+    <h2>Month-end — for Woodstock</h2>
+    <div class="month-row">
+      <label for="month-select">Month</label>
+      <select id="month-select"></select>
+      <button id="download-pdf" class="btn btn-primary" type="button">Download PDF</button>
+    </div>
+    <div id="month-summary"></div>
+  </section>
+</main>
+
+<!-- New booking dialog -->
+<div id="booking-modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <h3 id="booking-title">New booking</h3>
+    <form id="booking-form">
+      <label>Team
+        <select id="f-team" required></select>
+      </label>
+      <label id="f-team-other-wrap" hidden>Team name
+        <input id="f-team-other" type="text" placeholder="Type the team name" autocomplete="off">
+      </label>
+      <div class="form-row">
+        <label>Pitch
+          <select id="f-pitch" required></select>
+        </label>
+        <label>Date
+          <input id="f-date" type="date" required>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Start
+          <select id="f-start" required></select>
+        </label>
+        <label>Length
+          <select id="f-length" required>
+            <option value="30">30 minutes</option>
+            <option value="60" selected>1 hour</option>
+            <option value="90">1.5 hours</option>
+            <option value="120">2 hours</option>
+          </select>
+        </label>
+      </div>
+      <label>Notes
+        <input id="f-notes" type="text" placeholder="Anything the grounds team should know" autocomplete="off">
+      </label>
+      <p id="f-price" class="price-line"></p>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save booking</button>
+        <button id="booking-close" class="btn btn-ghost" type="button">Close</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Pitch clash pop-up -->
+<div id="clash-modal" class="modal" hidden>
+  <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="clash-title">
+    <h3 id="clash-title">Pitch clash</h3>
+    <p id="clash-text"></p>
+    <div class="form-actions">
+      <button id="clash-ok" class="btn btn-primary" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking details pop-up -->
+<div id="details-modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="details-title">
+    <h3 id="details-title">Booking</h3>
+    <div id="details-body"></div>
+    <div class="form-actions">
+      <button id="details-cancel-booking" class="btn btn-danger" type="button" hidden>Cancel booking</button>
+      <button id="details-close" class="btn btn-ghost" type="button">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/jspdf.umd.min.js"></script>
+<script src="js/jspdf.plugin.autotable.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
