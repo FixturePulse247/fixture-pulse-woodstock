@@ -287,11 +287,12 @@ section:first-child { margin-top: 12px; }
 .month-row {
   display: flex;
   gap: 10px;
-  align-items: flex-end;
+  align-items: center;
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-.month-row .field {
+.month-row.stacked { align-items: flex-end; }
+.month-row.stacked .field {
   display: flex;
   flex-direction: column;
   gap: 4px;
