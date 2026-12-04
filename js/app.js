@@ -1,7 +1,9 @@
 /* Fixture Pulse 24/7 — Woodstock Pitch Booking
    Static site. Data comes from data/fixtures.json (built from the
-   Sittingbourne Youth workbook). Manual bookings are kept in this
-   browser's localStorage. U16 Red is always excluded. */
+   Sittingbourne Youth workbook). Manual bookings are shared through
+   Supabase (source of truth); this browser's localStorage keeps a
+   fallback copy so the form still works offline. U16 Red is always
+   excluded. */
 (function () {
   "use strict";
 
@@ -12,6 +14,10 @@
   var FIXTURE_MIN = 90; // a workbook fixture blocks its pitch for 90 minutes
   var LS_KEY = "fp-manual-bookings-v1";
   var U16_MSG = "U16 Red is excluded from the Woodstock Pitch Booking System and can't be booked.";
+  var SB_URL = "https://pokrvfudgpjpbcsfsdux.supabase.co";
+  var SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBva3J2ZnVkZ3BqcGJjc2ZzZHV4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MTQ0MjcsImV4cCI6MjExMTk5MDQyN30.43hbY5j2WG3DkeMgN-olwIGIi_mIo0wpN6vwAye-T0A";
+  var SB_REFRESH_MS = 30000; // re-fetch shared bookings every 30 seconds
+  var sbOnline = false; // true once a Supabase round-trip has succeeded
 
   var TEAMS = [
     "U7 Red", "U8 Black", "U8 Red", "U9 Yellow", "U10 Black", "U10 Blue",
@@ -78,6 +84,7 @@
     var p = pitchByNum(n);
     return p ? { 1: 100, 2: 50, 3: 55, 4: 45, 5: 40, 6: 20 }[n] : null;
   }
+  /* localStorage is only a fallback cache; Supabase is the source of truth */
   function loadManual() {
     try { manual = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }
     catch (e) { manual = []; }
@@ -85,6 +92,82 @@
   }
   function saveManual() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(manual)); } catch (e) {}
+  }
+
+  /* ---------- Supabase (shared bookings) ---------- */
+  function sbHeaders() {
+    return {
+      "apikey": SB_KEY,
+      "Authorization": "Bearer " + SB_KEY,
+      "Content-Type": "application/json"
+    };
+  }
+  function sbRowToManual(r) {
+    return {
+      id: r.id, team: r.team, pitch: r.pitch, date: r.date, start: r.start,
+      durationMin: r.duration_min, notes: r.notes || ""
+    };
+  }
+  function manualToSbRow(m) {
+    return {
+      id: m.id, team: m.team, pitch: m.pitch, date: m.date, start: m.start,
+      duration_min: m.durationMin, notes: m.notes || ""
+    };
+  }
+  function fetchShared() {
+    return fetch(SB_URL + "/rest/v1/bookings?select=*", { headers: sbHeaders() })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Supabase " + r.status);
+        return r.json();
+      })
+      .then(function (rows) {
+        sbOnline = true;
+        var server = rows.map(sbRowToManual);
+        /* keep bookings created on this device while offline; they are
+           re-pushed below until Supabase accepts them */
+        var pending = manual.filter(function (m) { return m._pending; });
+        var merged = server.concat(pending.filter(function (m) {
+          return !server.some(function (s) { return s.id === m.id; });
+        }));
+        var changed = JSON.stringify(merged) !== JSON.stringify(manual);
+        manual = merged;
+        saveManual();
+        pending.forEach(function (m) { pushBooking(m, true); });
+        if (changed && data) {
+          renderBoard();
+          renderMonthEnd();
+        }
+      })
+      .catch(function () { sbOnline = false; });
+  }
+  function pushBooking(m, isRetry) {
+    return fetch(SB_URL + "/rest/v1/bookings", {
+      method: "POST",
+      headers: Object.assign({}, sbHeaders(), { "Prefer": "return=representation" }),
+      body: JSON.stringify(manualToSbRow(m))
+    }).then(function (r) {
+      /* 409 = the row is already there (a retry after a success we missed) */
+      if (!r.ok && r.status !== 409) throw new Error("Supabase " + r.status);
+      sbOnline = true;
+      if (m._pending) { delete m._pending; saveManual(); }
+      if (!isRetry) fetchShared();
+    }).catch(function () {
+      /* offline: the booking stays visible on this device and is
+         re-pushed on the next successful fetch */
+      sbOnline = false;
+      m._pending = true;
+      saveManual();
+    });
+  }
+  function deleteShared(id) {
+    return fetch(SB_URL + "/rest/v1/bookings?id=eq." + encodeURIComponent(id), {
+      method: "DELETE",
+      headers: sbHeaders()
+    }).then(function (r) {
+      if (!r.ok) throw new Error("Supabase " + r.status);
+      sbOnline = true;
+      fetchShared();
+    }).catch(function () { sbOnline = false; });
   }
 
   /* ---------- unified bookings ---------- */
@@ -519,6 +602,7 @@
       cancelBtn.onclick = function () {
         manual = manual.filter(function (m) { return m.id !== b.id; });
         saveManual();
+        deleteShared(b.id);
         hideModal("details-modal");
         renderBoard();
         renderMonthTable();
@@ -533,6 +617,8 @@
   /* ---------- wire up ---------- */
   function init() {
     loadManual();
+    fetchShared();
+    setInterval(fetchShared, SB_REFRESH_MS);
     selectedDate = comingSaturday();
     $("board-date").addEventListener("change", function (e) {
       if (e.target.value) {
@@ -577,12 +663,14 @@
           " on " + fmtDateLong(parseISO(dateStr)) + " (" + clash.team + ").");
         return;
       }
-      manual.push({
+      var booking = {
         id: "manual-" + Date.now(),
         team: team, pitch: pitch, date: dateStr, start: start,
         durationMin: durationMin, notes: $("f-notes").value.trim()
-      });
+      };
+      manual.push(booking);
       saveManual();
+      pushBooking(booking, false);
       hideModal("booking-modal");
       selectedDate = parseISO(dateStr);
       renderBoard();
