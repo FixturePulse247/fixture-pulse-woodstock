@@ -93,7 +93,7 @@
     return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
   function fmtDateShortWeek(d) {
-    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).replace(",", "");
+    return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "2-digit" }).replace(",", "");
   }
   function fmtTime(d) {
     return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
