@@ -431,7 +431,9 @@
         ko.textContent = b.ko || "TBC";
         var team = document.createElement("span");
         team.className = "team";
-        team.textContent = b.team;
+        team.textContent = (b.club === "first-team" && b.opposition)
+          ? "Sittingbourne vs " + b.opposition
+          : b.team;
         var pitch = document.createElement("span");
         pitch.className = "pitch";
         pitch.textContent = pitchLabel(b.pitch);
@@ -439,7 +441,7 @@
         meta.className = "meta";
         var bits = [];
         if (b.size) bits.push(b.size);
-        if (b.manager) bits.push(b.manager);
+        if (b.manager && b.club !== "first-team") bits.push(b.manager);
         meta.textContent = bits.join("  ·  ");
         row.appendChild(ko);
         row.appendChild(team);
