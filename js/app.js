@@ -842,32 +842,153 @@
     if (!authed()) return;
     try { sessionStorage.setItem("fp-auth-at", String(Date.now())); } catch (e) {}
   }
+  /* ---------- Face ID (WebAuthn) device unlock ----------
+     Optional convenience on top of the password gate: after a password
+     login the user can enrol this device, and later logins on the same
+     device/browser offer a Face ID prompt instead of typing. The
+     credential id lives in localStorage and there is no server, so this
+     is the same trust level as the gate itself — a local unlock, not
+     high-security authentication. */
+  var FACEID_KEY = "fp-faceid-cred";
+  var FACEID_SKIP_KEY = "fp-faceid-skip";
+  function webauthnOK() {
+    return !!(window.isSecureContext && window.PublicKeyCredential &&
+      navigator.credentials && navigator.credentials.create && navigator.credentials.get);
+  }
+  function faceIdCredRaw() {
+    try { return localStorage.getItem(FACEID_KEY) || ""; } catch (e) { return ""; }
+  }
+  function faceIdEnrolled() { return !!faceIdCredRaw(); }
+  function faceIdSkipped() {
+    try { return localStorage.getItem(FACEID_SKIP_KEY) === "1"; } catch (e) { return false; }
+  }
+  function randBytes(n) {
+    var b = new Uint8Array(n);
+    crypto.getRandomValues(b);
+    return b;
+  }
+  function bytesToB64url(buf) {
+    var bytes = new Uint8Array(buf);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64urlToBytes(s) {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function unlock() {
+    try { sessionStorage.setItem("fp-auth-at", String(Date.now())); } catch (e) {}
+    $("gate-enrol").hidden = true;
+    $("gate-main").hidden = false;
+    $("gate").hidden = true;
+    if (!initialised) { init(); } else { fetchShared(); }
+  }
+  function refreshGateAuthUI() {
+    var enrolled = faceIdEnrolled() && webauthnOK();
+    $("gate-faceid").hidden = !enrolled;
+    $("gate-or").hidden = !enrolled;
+    $("gate-faceid-forget").hidden = !enrolled;
+    $("gate-intro").textContent = enrolled
+      ? "Use Face ID or the shared password to continue."
+      : "Enter the shared password to continue.";
+    var enter = $("gate-enter");
+    enter.classList.toggle("btn-primary", !enrolled);
+    enter.classList.toggle("btn-ghost", enrolled);
+  }
+  function tryFaceId() {
+    if (!webauthnOK() || !faceIdEnrolled()) return;
+    navigator.credentials.get({
+      publicKey: {
+        challenge: randBytes(32),
+        rpId: location.hostname,
+        allowCredentials: [{ type: "public-key", id: b64urlToBytes(faceIdCredRaw()) }],
+        userVerification: "required",
+        timeout: 60000
+      }
+    }).then(function () {
+      unlock();
+    }).catch(function () {
+      $("gate-error").textContent = "Face ID didn't work \u2014 use the password instead.";
+      $("gate-error").hidden = false;
+    });
+  }
+  function afterPassword() {
+    if (!webauthnOK() || faceIdEnrolled() || faceIdSkipped()) { unlock(); return; }
+    var uvpa = PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable;
+    if (!uvpa) { unlock(); return; }
+    uvpa.call(PublicKeyCredential).then(function (ok) {
+      if (!ok) { unlock(); return; }
+      $("gate-main").hidden = true;
+      $("gate-error").hidden = true;
+      $("gate-enrol-error").hidden = true;
+      $("gate-enrol").hidden = false;
+    }).catch(function () { unlock(); });
+  }
+  function enrolFaceId() {
+    navigator.credentials.create({
+      publicKey: {
+        challenge: randBytes(32),
+        rp: { id: location.hostname, name: "Fixture Pulse Woodstock" },
+        user: { id: randBytes(16), name: "woodstock", displayName: "Woodstock" },
+        pubKeyCredParams: [
+          { type: "public-key", alg: -7 },
+          { type: "public-key", alg: -257 }
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: "platform",
+          residentKey: "preferred",
+          userVerification: "required"
+        },
+        timeout: 60000,
+        attestation: "none"
+      }
+    }).then(function (cred) {
+      try { localStorage.setItem(FACEID_KEY, bytesToB64url(cred.rawId)); } catch (e) {}
+      unlock();
+    }).catch(function () {
+      var err = $("gate-enrol-error");
+      err.textContent = "Face ID wasn't set up. You can try again, or carry on with the password for now.";
+      err.hidden = false;
+    });
+  }
   function lock() {
     try { sessionStorage.removeItem("fp-auth-at"); } catch (e) {}
     $("gate-password").value = "";
-    $("gate-error").textContent = "Logged out after 5 minutes without activity \u2014 enter the password again.";
+    $("gate-enrol").hidden = true;
+    $("gate-main").hidden = false;
+    refreshGateAuthUI();
+    $("gate-error").textContent = faceIdEnrolled()
+      ? "Logged out after 5 minutes without activity \u2014 use Face ID or the password to get back in."
+      : "Logged out after 5 minutes without activity \u2014 enter the password again.";
     $("gate-error").hidden = false;
     $("gate").hidden = false;
-    $("gate-password").focus();
+    if (!faceIdEnrolled()) $("gate-password").focus();
   }
-  function initGate() {
+  var gateWired = false;
+  function initGate(show) {
     var gate = $("gate");
-    gate.hidden = false;
+    if (show !== false) gate.hidden = false;
+    refreshGateAuthUI();
+    if (gateWired) return;
+    gateWired = true;
     var tryPass = function () {
       var val = $("gate-password").value;
       if (!val) return;
       if (!window.crypto || !crypto.subtle) {
-        $("gate-error").textContent = "This browser can't check the password — try another browser.";
+        $("gate-error").textContent = "This browser can't check the password \u2014 try another browser.";
         $("gate-error").hidden = false;
         return;
       }
       sha256hex(val).then(function (hex) {
         if (hex === SITE_PASSWORD_HASH) {
-          try { sessionStorage.setItem("fp-auth-at", String(Date.now())); } catch (e) {}
-          gate.hidden = true;
-          if (!initialised) { init(); } else { fetchShared(); }
+          afterPassword();
         } else {
-          $("gate-error").textContent = "Wrong password — try again.";
+          $("gate-error").textContent = "Wrong password \u2014 try again.";
           $("gate-error").hidden = false;
           $("gate-password").value = "";
           $("gate-password").focus();
@@ -888,12 +1009,25 @@
       showBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
       pw.focus();
     });
-    $("gate-password").focus();
+    $("gate-faceid").addEventListener("click", tryFaceId);
+    $("gate-faceid-forget").addEventListener("click", function () {
+      try { localStorage.removeItem(FACEID_KEY); } catch (e) {}
+      refreshGateAuthUI();
+      $("gate-error").textContent = "Face ID removed from this device.";
+      $("gate-error").hidden = false;
+    });
+    $("gate-enrol-yes").addEventListener("click", enrolFaceId);
+    $("gate-enrol-no").addEventListener("click", function () {
+      try { localStorage.setItem(FACEID_SKIP_KEY, "1"); } catch (e) {}
+      unlock();
+    });
+    if (show !== false && !faceIdEnrolled()) $("gate-password").focus();
   }
 
   /* ---------- wire up ---------- */
   function init() {
-    if (!authed()) { initGate(); return; }
+    if (!authed()) { initGate(true); return; }
+    initGate(false);
     $("gate").hidden = true;
     initialised = true;
     ["click", "keydown", "touchstart", "wheel"].forEach(function (ev) {

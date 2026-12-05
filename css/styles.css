@@ -420,6 +420,19 @@ table.summary tr.totals td { font-weight: 800; border-top: 2px solid #000000; }
 .gate-show.showing .eye-on { display: none; }
 .gate-card .btn { width: 100%; }
 .gate-error { color: var(--red); margin: 8px 0 0; }
+.gate-or { color: var(--grey-text); margin: 10px 0 0; }
+.gate-link {
+  display: block;
+  margin: 12px auto 0;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--grey-text);
+  font-size: .9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#gate-enrol .btn { margin-top: 8px; }
 #booking-form label {
   display: block;
   font-weight: 700;
