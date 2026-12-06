@@ -1,4 +1,4 @@
-# Fixture Pulse 24/7 — Woodstock Pitch Booking
+# Fixture Pulse — Woodstock Pitch Booking
 
 A static website for booking pitches at Woodstock (Sittingbourne Youth FC).
 It shows every home fixture from the Sittingbourne Youth workbook, lets you
@@ -30,7 +30,7 @@ fee summary (PDF) to send to Woodstock.
 ## Files
 
 - `index.html`, `css/styles.css`, `js/app.js` — the site.
-- `assets/logo.png` — Fixture Pulse 24/7 logo.
+- `assets/logo.png` — Fixture Pulse logo.
 - `data/fixtures.json` — all Woodstock home fixtures, generated from the
   workbook by `scripts/build_data.py`.
 - `js/jspdf.umd.min.js`, `js/jspdf.plugin.autotable.min.js` — vendored

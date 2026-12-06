@@ -1,4 +1,4 @@
-/* Fixture Pulse 24/7 — Woodstock Pitch Booking
+/* Fixture Pulse — Woodstock Pitch Booking
    Agreed design: bright blue #00A5FF, black and white only.
    Heavy condensed display type for headings, system sans for the rest. */
 :root {
@@ -34,7 +34,7 @@ body {
 .logo {
   display: block;
   margin: 0 auto;
-  max-width: 527px;
+  max-width: 430px;
   width: 100%;
   height: auto;
   border: 0;
