@@ -57,7 +57,9 @@
   }
   .card p { margin-top: 10px; font-size: 1rem; color: #333; }
   .card .go {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     margin-top: 20px;
     background: #00A5FF;
     color: #fff;
@@ -65,6 +67,20 @@
     font-size: 1rem;
     padding: 12px 22px;
     border-radius: 8px;
+  }
+  .card .go .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #0093E6;
+    border: 2px solid #fff;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
   }
 </style>
 </head>
@@ -76,12 +92,12 @@
     <a class="card" href="woodstockpitchbookings/">
       <h2>Woodstock Pitch<br>Bookings</h2>
       
-      <span class="go">Open bookings</span>
+      <span class="go">Open bookings <span class="badge">→</span></span>
     </a>
     <a class="card" href="sittingbourneyouth/">
       <h2>Sittingbourne Youth Fixtures</h2>
       <p>Upcoming fixtures for all Sittingbourne Youth teams, from the under-7s to the under-18s.</p>
-      <span class="go">Open fixtures</span>
+      <span class="go">Open fixtures <span class="badge">→</span></span>
     </a>
   </div>
 </body>
