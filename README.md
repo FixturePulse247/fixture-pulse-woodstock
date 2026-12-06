@@ -32,13 +32,19 @@ fee summary (PDF) to send to Woodstock.
 One Render static site serves the whole domain:
 
 - `index.html` (repo root) — the Fixture Pulse landing page at
-  `www.fixturepulse.co.uk`, linking to both sections below. No login gate.
+  `www.fixturepulse.co.uk`, linking to the sections below. No login gate.
 - `woodstockpitchbookings/` — this booking site, at
   `www.fixturepulse.co.uk/woodstockpitchbookings`.
 - `sittingbourneyouth/index.html` — the Sittingbourne Youth Fixtures page, at
   `www.fixturepulse.co.uk/sittingbourneyouth`. It is a self-contained export
   of the Muse space `u18-red-fixtures`; re-export and replace that file when
   the fixtures page changes.
+- `sittingbournefc/index.html` — the Sittingbourne Senior Fixtures page
+  (Sittingbourne FC first team), at `www.fixturepulse.co.uk/sittingbournefc`.
+  It is a self-contained export of the Muse space `sittingbourne-fc-fixtures`
+  with the shared password gate added (its own password, different from the
+  youth and bookings ones); re-export and replace that file when the fixtures
+  page changes, keeping the gate block, styles and script intact.
 
 ## Files
 
