@@ -27,15 +27,32 @@ fee summary (PDF) to send to Woodstock.
 - Manual bookings are stored in the browser's localStorage, so they live on
   the device/browser they were made in.
 
+## Site structure (fixturepulse.co.uk, from 6 Dec 2026)
+
+One Render static site serves the whole domain:
+
+- `index.html` (repo root) — the Fixture Pulse landing page at
+  `www.fixturepulse.co.uk`, linking to both sections below. No login gate.
+- `woodstockpitchbookings/` — this booking site, at
+  `www.fixturepulse.co.uk/woodstockpitchbookings`.
+- `sittingbourneyouth/index.html` — the Sittingbourne Youth Fixtures page, at
+  `www.fixturepulse.co.uk/sittingbourneyouth`. It is a self-contained export
+  of the Muse space `u18-red-fixtures`; re-export and replace that file when
+  the fixtures page changes.
+
 ## Files
 
-- `index.html`, `css/styles.css`, `js/app.js` — the site.
-- `assets/logo.png` — Fixture Pulse logo.
-- `data/fixtures.json` — all Woodstock home fixtures, generated from the
-  workbook by `scripts/build_data.py`.
-- `js/jspdf.umd.min.js`, `js/jspdf.plugin.autotable.min.js` — vendored
+- `woodstockpitchbookings/index.html`, `woodstockpitchbookings/css/styles.css`,
+  `woodstockpitchbookings/js/app.js` — the booking site.
+- `assets/logo.png` — Fixture Pulse logo (also inside
+  `woodstockpitchbookings/assets/`).
+- `woodstockpitchbookings/data/fixtures.json` — all Woodstock home fixtures,
+  generated from the workbook by `scripts/build_data.py`.
+- `woodstockpitchbookings/js/jspdf.umd.min.js`,
+  `woodstockpitchbookings/js/jspdf.plugin.autotable.min.js` — vendored
   jsPDF (PDF generation works offline, no CDN needed).
-- `scripts/build_data.py` — rebuilds `data/fixtures.json` from the workbook.
+- `scripts/build_data.py` — rebuilds `woodstockpitchbookings/data/fixtures.json`
+  from the workbook.
 - `render.yaml` — Render Static Site blueprint.
 
 ## Regenerating the data when the spreadsheet changes

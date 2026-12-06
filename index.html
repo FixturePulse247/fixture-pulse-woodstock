@@ -1,160 +1,88 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixture Pulse — Woodstock Pitch Booking</title>
+<title>Fixture Pulse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Barlow', system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #000000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px 40px;
+  }
+  .logo { width: min(430px, 90vw); height: auto; }
+  .tagline {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    color: #333;
+    text-align: center;
+  }
+  .cards {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 760px;
+  }
+  .card {
+    flex: 1 1 300px;
+    max-width: 360px;
+    border: 3px solid #000;
+    border-radius: 14px;
+    padding: 28px 24px;
+    text-decoration: none;
+    color: #000;
+    background: #fff;
+    display: block;
+  }
+  .card:hover, .card:focus { border-color: #00A5FF; }
+  .card h2 {
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.15;
+  }
+  .card p { margin-top: 10px; font-size: 1rem; color: #333; }
+  .card .go {
+    display: inline-block;
+    margin-top: 20px;
+    background: #00A5FF;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 22px;
+    border-radius: 8px;
+  }
+</style>
 </head>
 <body>
-<!-- Shared password gate: shown until the password is entered (once per tab, and again after 5 minutes without activity). On a device where Face ID has been enabled, a Face ID button is offered instead of typing. -->
-<div id="gate" class="gate">
-  <div class="gate-card">
-    <img src="assets/logo.png" alt="Fixture Pulse — every fixture. every change." class="logo" width="430" height="94">
-    <h1 class="display-heading">Pitch bookings</h1>
-    <p class="subtitle"><span aria-hidden="true">&#9917;</span> Woodstock &middot; Sittingbourne Youth</p>
-    <p id="gate-intro">Enter the shared password to continue.</p>
-    <div id="gate-main">
-      <button id="gate-faceid" class="btn btn-primary" type="button" hidden>Log in with Face ID</button>
-      <p id="gate-or" class="gate-or" hidden>or use the password</p>
-      <div class="gate-password-wrap">
-      <input id="gate-password" type="password" inputmode="numeric" placeholder="Password" autocomplete="current-password" aria-label="Password">
-      <button id="gate-show" class="gate-show" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
-    </div>
-      <button id="gate-enter" class="btn btn-primary" type="button">Enter</button>
-      <button id="gate-faceid-forget" class="gate-link" type="button" hidden>Remove Face ID from this device</button>
-    </div>
-    <div id="gate-enrol" hidden>
-      <p>You're in. On this device, you can log in with Face ID next time instead of typing the password.</p>
-      <button id="gate-enrol-yes" class="btn btn-primary" type="button">Enable Face ID</button>
-      <button id="gate-enrol-no" class="btn btn-ghost" type="button">Not now</button>
-      <p id="gate-enrol-error" class="gate-error" hidden></p>
-    </div>
-    <p id="gate-error" class="gate-error" hidden>Wrong password &mdash; try again.</p>
-  </div>
-</div>
-
-<header class="site-header">
   <img src="assets/logo.png" alt="Fixture Pulse — every fixture. every change." class="logo" width="430" height="94">
-</header>
+  <p class="tagline">Pitch bookings and fixtures for Sittingbourne Youth.</p>
 
-<main>
-  <section id="board-section" aria-label="Pitch bookings">
-    <h1 class="display-heading">Pitch bookings</h1>
-    <p class="subtitle"><span aria-hidden="true">&#9917;</span> Woodstock &middot; Sittingbourne Youth</p>
-
-    <div id="day-strip" class="day-strip" aria-label="Choose a day"></div>
-
-    <div class="other-date">
-      <label for="board-date">Or any other date:</label>
-      <input id="board-date" type="date" aria-label="Choose any other date">
-    </div>
-
-    <div class="new-booking-row">
-      <button id="new-booking-btn" class="btn btn-primary" type="button">New booking</button>
-    </div>
-
-    <h2 id="board-day-heading" class="day-heading"></h2>
-    <div id="board" class="board"></div>
-  </section>
-
-  <section id="weekend" aria-label="This weekend at Woodstock">
-    <h2 class="display-heading">This weekend at Woodstock</h2>
-    <div class="month-row stacked">
-      <div class="field">
-        <label for="week-select">Week</label>
-        <select id="week-select"></select>
-      </div>
-      <button id="download-weekly" class="btn btn-primary" type="button">Download weekly list</button>
-    </div>
-    <div id="weekend-list"></div>
-  </section>
-
-  <section id="monthend" aria-label="Month-end for Woodstock">
-    <h2 class="display-heading">Month-end &mdash; for Woodstock</h2>
-    <div class="month-row">
-      <label for="club-select">Club</label>
-      <select id="club-select"></select>
-      <label for="month-select">Month</label>
-      <select id="month-select"></select>
-      <button id="download-pdf" class="btn btn-primary" type="button">Download PDF</button>
-    </div>
-    <div id="month-summary"></div>
-  </section>
-</main>
-
-<!-- New booking dialog -->
-<div id="booking-modal" class="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="booking-title">
-    <h3 id="booking-title">New booking</h3>
-    <form id="booking-form">
-      <label>Team
-        <select id="f-team" required></select>
-      </label>
-      <label id="f-team-other-wrap" hidden>Team name
-        <input id="f-team-other" type="text" placeholder="Type the team name" autocomplete="off">
-      </label>
-      <div class="form-row">
-        <label>Pitch
-          <select id="f-pitch" required></select>
-        </label>
-        <label>Date
-          <input id="f-date" type="date" required>
-        </label>
-      </div>
-      <div class="form-row">
-        <label>Start
-          <select id="f-start" required></select>
-        </label>
-        <label>Length
-          <select id="f-length" required>
-            <option value="30">30 minutes</option>
-            <option value="60" selected>1 hour</option>
-            <option value="90">1.5 hours</option>
-            <option value="120">2 hours</option>
-          </select>
-        </label>
-      </div>
-      <label>Notes
-        <input id="f-notes" type="text" placeholder="Anything the grounds team should know" autocomplete="off">
-      </label>
-      <p id="f-price" class="price-line"></p>
-      <div class="form-actions">
-        <button class="btn btn-primary" type="submit">Save booking</button>
-        <button id="booking-close" class="btn btn-ghost" type="button">Close</button>
-      </div>
-    </form>
+  <div class="cards">
+    <a class="card" href="woodstockpitchbookings/">
+      <h2>Woodstock Pitch Bookings</h2>
+      <p>Book pitches at Woodstock, check the weekend board and download the month-end pitch hire summary.</p>
+      <span class="go">Open bookings</span>
+    </a>
+    <a class="card" href="sittingbourneyouth/">
+      <h2>Sittingbourne Youth Fixtures</h2>
+      <p>Upcoming fixtures for all Sittingbourne Youth teams, from the under-7s to the under-18s.</p>
+      <span class="go">Open fixtures</span>
+    </a>
   </div>
-</div>
-
-<!-- Pitch clash pop-up -->
-<div id="clash-modal" class="modal" hidden>
-  <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="clash-title">
-    <h3 id="clash-title">Pitch clash</h3>
-    <p id="clash-text"></p>
-    <div class="form-actions">
-      <button id="clash-ok" class="btn btn-primary" type="button">OK</button>
-    </div>
-  </div>
-</div>
-
-<!-- Booking details pop-up -->
-<div id="details-modal" class="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="details-title">
-    <h3 id="details-title">Booking</h3>
-    <div id="details-body"></div>
-    <div class="form-actions">
-      <button id="details-cancel-booking" class="btn btn-danger" type="button" hidden>Cancel booking</button>
-      <button id="details-close" class="btn btn-ghost" type="button">Close</button>
-    </div>
-  </div>
-</div>
-
-<script src="js/jspdf.umd.min.js"></script>
-<script src="js/jspdf.plugin.autotable.min.js"></script>
-<script src="js/app.js"></script>
 </body>
 </html>

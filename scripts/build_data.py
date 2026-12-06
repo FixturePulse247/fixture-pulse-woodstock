@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/fixtures.json for the Fixture Pulse Woodstock pitch booking site
+"""Build woodstockpitchbookings/data/fixtures.json for the Fixture Pulse Woodstock pitch booking site
 from the Sittingbourne Youth workbook.
 
 Source: Google Drive file 1UjTmWS2-asjsEij-xBM4Ql7b5alr4RLI
@@ -25,7 +25,7 @@ Rules (as agreed with Ben):
   mistyped with year 26 (e.g. '16/01/26' = 16 Jan 2027).
 
 Usage:
-    python3 scripts/build_data.py [--workbook path.xlsx] [--out data/fixtures.json]
+    python3 scripts/build_data.py [--workbook path.xlsx] [--out woodstockpitchbookings/data/fixtures.json]
     (default workbook: scripts/workbook-latest.xlsx if present, else it
     downloads the latest copy with the Drive CLI)
 """
@@ -567,7 +567,7 @@ def main():
                 "--params",
                 '{"fileId": "%s", "alt": "media"}' % DRIVE_FILE_ID,
                 "-o", wb_path], check=True)
-    out_path = args.out or os.path.join(site, "data", "fixtures.json")
+    out_path = args.out or os.path.join(site, "woodstockpitchbookings", "data", "fixtures.json")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     wb = openpyxl.load_workbook(wb_path, data_only=True)
