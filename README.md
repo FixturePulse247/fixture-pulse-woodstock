@@ -39,8 +39,8 @@ One Render static site serves the whole domain:
   `www.fixturepulse.co.uk/sittingbourneyouth`. It is a self-contained export
   of the Muse space `u18-red-fixtures`; re-export and replace that file when
   the fixtures page changes.
-- `sittingbournefc/index.html` — the Sittingbourne Senior Fixtures page
-  (Sittingbourne FC first team), at `www.fixturepulse.co.uk/sittingbournefc`.
+- `sittingbournefcsec/index.html` — the Sittingbourne Senior Fixtures page
+  (Sittingbourne FC first team), at `www.fixturepulse.co.uk/sittingbournefcsec`.
   It is a self-contained export of the Muse space `sittingbourne-fc-fixtures`
   with the shared password gate added (its own password, different from the
   youth and bookings ones); re-export and replace that file when the fixtures
