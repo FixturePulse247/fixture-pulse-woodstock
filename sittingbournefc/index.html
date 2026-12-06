@@ -454,14 +454,12 @@
            the senior section's own password — different from the Woodstock pitch
            booking site. To change the password, replace this with the SHA-256
            hex digest of the new one. */
-        /* SENIOR PASSWORD — PENDING: Ben is setting the senior fixtures
-           password himself (its own password, different from the youth
-           fixtures and Woodstock bookings passwords). Replace the
-           placeholder below with the SHA-256 hex digest he supplies.
-           Until then the gate stays locked — no typed password can match
-           a non-hex placeholder. Do NOT copy the youth or bookings hash
-           in here. */
-        var SITE_PASSWORD_HASH = "PENDING-SET-BY-BEN";
+        /* Shared password gate (a simple gate, not high security): SHA-256 of
+           the senior section's own password — different from the youth
+           fixtures password and the Woodstock pitch booking site. To change
+           the password, replace this with the SHA-256 hex digest of the
+           new one. */
+        var SITE_PASSWORD_HASH = "10431bce30224915ec17810370ca190805643574bde1eb66db12d14db4ac9ae8";
 
         function sha256hex(str) {
           var buf = new TextEncoder().encode(str);
