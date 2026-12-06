@@ -2302,9 +2302,7 @@
         function faceIdErrorMessage(err) {
           var name = err && err.name ? err.name : "";
           if (name === "NotAllowedError") {
-            return inEmbeddedView()
-              ? "Face ID was blocked in this in-app view. Open this page in Safari, log in with the password, then set up Face ID there."
-              : "Face ID was cancelled or timed out — try again, or carry on with the password.";
+            return "Face ID didn't complete — if a prompt appeared, tap again and look at your phone straight away. If no prompt appeared, this view is blocking it: open this page in Safari, log in with the password, then set up Face ID there.";
           }
           if (name === "SecurityError" || name === "NotSupportedError") {
             return "Face ID isn't available for this page in this browser view. Open this page in Safari to use Face ID — the password still works here.";
