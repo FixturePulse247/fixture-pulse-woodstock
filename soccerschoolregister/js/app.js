@@ -187,7 +187,9 @@
       if (d === currentDate) o.selected = true;
       sel.appendChild(o);
     });
-    $("session-date").textContent = currentDate ? fmtDate(currentDate) : "No sessions";
+    var markedCount = 0;
+    children.forEach(function (c) { if (marks[c.id + "|" + currentDate]) markedCount++; });
+    $("session-count").textContent = currentDate ? markedCount + " of " + children.length + " in" : "";
 
     var wrap = $("groups");
     wrap.innerHTML = "";
@@ -196,13 +198,15 @@
       if (!kids.length) return;
       var sec = document.createElement("section");
       var h = document.createElement("h2");
-      h.textContent = g.label;
+      var groupIn = kids.filter(function (c) { return !!marks[c.id + "|" + currentDate]; }).length;
+      h.textContent = g.label + " - " + groupIn + " of " + kids.length + " in";
       sec.appendChild(h);
       var ul = document.createElement("ul");
       ul.className = "list";
       kids.forEach(function (c) {
         var li = document.createElement("li");
-        li.className = "child-row";
+        var st = marks[c.id + "|" + currentDate];
+        li.className = "child-row" + (st === "present" ? " on-present" : st === "taster" ? " on-taster" : "");
         var name = document.createElement("span");
         name.className = "child-name";
         name.textContent = c.name;
