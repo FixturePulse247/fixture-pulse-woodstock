@@ -59,7 +59,7 @@
   ];
 
   var GROUPS = [
-    { key: "coach", label: "Coaches Child" },
+    { key: "coach", label: "Children" },
     { key: "nursery", label: "Nursery" },
     { key: "reception", label: "Reception" },
     { key: "yr1", label: "Year 1" },
