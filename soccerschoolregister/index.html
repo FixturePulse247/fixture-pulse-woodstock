@@ -99,13 +99,19 @@
         padding: 10px 0 0;
       }
       .session-count {
-        margin: 10px 0 0;
+        margin: 14px auto 0;
+        width: fit-content;
+        padding: 6px 16px;
+        border: 2px solid var(--accent);
+        border-radius: 999px;
+        background: var(--surface);
         text-align: center;
         font-family: "Archivo", sans-serif;
-        font-size: 17px;
+        font-size: 19px;
         font-weight: 800;
         color: var(--ink);
       }
+      .session-count:empty { display: none; }
       .session-bar select {
         width: 100%;
         min-height: 58px;
@@ -128,7 +134,7 @@
         text-align: center;
       }
       section { margin-top: 24px; }
-      #groups section:first-child { margin-top: 10px; }
+      #groups section:first-child { margin-top: 14px; }
       h2 {
         font-family: "Archivo", sans-serif;
         font-size: 14px;
