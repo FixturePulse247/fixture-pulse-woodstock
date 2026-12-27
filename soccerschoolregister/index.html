@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Soccer School Register - Brickies Soccer School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        --blue: #00a5ff;
+        --blue-dark: #0083cc;
+        --ink: #0a0a0a;
+        --paper: #ffffff;
+        --page: #ffffff;
+        --surface: #f4f8fb;
+        --line: #dde5ec;
+        --muted: #5b6b78;
+        --loss: #d92b2b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #f2f6f9;
+          --page: #0d1419;
+          --surface: #16212a;
+          --line: #26343f;
+          --muted: #9db0bf;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+
+      /* Header — logo straight on white, no box or border */
+      header { background: #ffffff; margin: 0 -20px; padding: 22px 20px 4px; text-align: center; }
+      header img { width: min(420px, 88vw); height: auto; display: block; margin: 0 auto; }
+
+      .title-block { text-align: center; padding: 14px 0 4px; }
+      h1 {
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-size: clamp(2rem, 7vw, 2.9rem);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        margin: 0;
+        line-height: 1.05;
+        color: var(--ink);
+      /* ---------- Register page ---------- */
+      .badge-img { width: min(200px, 52vw); height: auto; display: block; margin: 6px auto 0; }
+      .register-word {
+        text-align: center;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin: 6px 0 0;
+      }
+      .session-bar { text-align: center; margin-top: 22px; }
+      .session-bar .session-date {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .session-bar select {
+        margin-top: 8px;
+        font: inherit;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--page);
+        color: var(--ink);
+        max-width: 100%;
+      }
+      .error-banner {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border: 1.5px solid var(--loss);
+        border-radius: 10px;
+        color: var(--loss);
+        font-weight: 600;
+        text-align: center;
+      }
+      section { margin-top: 30px; }
+      h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin: 0 0 4px;
+        padding-bottom: 8px;
+        border-bottom: 3px solid var(--blue);
+      }
+      .list { list-style: none; margin: 0; padding: 0; }
+      .child-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 2px;
+        border-bottom: 1px solid var(--line);
+      }
+      .child-name { font-size: 1.05rem; font-weight: 600; }
+      .child-btns { display: flex; gap: 8px; flex: 0 0 auto; }
+      .att-btn, .taster-btn {
+        background: var(--page);
+        color: var(--ink);
+        border-color: var(--line);
+        padding: 9px 16px;
+      }
+      .att-btn.on { background: #1d9e4b; border-color: #1d9e4b; color: #ffffff; }
+      .taster-btn.on { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+      .admin-box {
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 12px;
+        background: var(--surface);
+      }
+      .admin-box label { display: block; font-weight: 600; margin: 10px 0 4px; }
+      .admin-box label:first-child { margin-top: 0; }
+      .admin-box input[type="text"], .admin-box select {
+        width: 100%;
+        font: inherit;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--page);
+        color: var(--ink);
+      }
+      .admin-box .btn { width: 100%; margin-top: 14px; }
+      .btn-danger { background: var(--loss); color: #ffffff; }
+      .form-msg { margin: 10px 0 0; font-weight: 600; }
+      .form-msg.err { color: var(--loss); }
+      .form-msg.ok { color: #1d9e4b; }
+      /* ---------- shared password gate (same as the Woodstock pitch booking site) ---------- */
+      .btn {
+        font: inherit;
+        font-weight: 700;
+        padding: 11px 20px;
+        border-radius: 10px;
+        border: 1.5px solid transparent;
+        cursor: pointer;
+      }
+      .btn-primary { background: var(--blue); color: #000000; }
+      .btn-primary:hover { background: var(--blue-dark); color: #ffffff; }
+      .btn-ghost { background: var(--page); color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--blue); color: var(--blue-dark); }
+      @media (prefers-color-scheme: dark) {
+        .btn-ghost:hover { color: var(--blue); }
+      }
+      .gate {
+        position: fixed;
+        inset: 0;
+        background: var(--page);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 48px 16px;
+        z-index: 1000;
+        overflow-y: auto;
+      }
+      .gate[hidden] { display: none; }
+      .gate-card {
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+      }
+      .gate-card img { width: min(360px, 88vw); height: auto; display: block; margin: 0 auto; }
+      .gate-heading {
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-size: clamp(2rem, 7vw, 2.6rem);
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        line-height: 1.05;
+        text-transform: uppercase;
+        margin: 14px 0 0;
+        color: var(--ink);
+      }
+      .gate-subtitle {
+        margin: 6px 0 0;
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: var(--blue-dark);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      @media (prefers-color-scheme: dark) {
+        .gate-subtitle { color: var(--blue); }
+      }
+      .gate-card p { line-height: 1.45; }
+      .gate-password-wrap { position: relative; margin: 12px 0; }
+      .gate-password-wrap input[type="password"],
+      .gate-password-wrap input[type="text"] {
+        width: 100%;
+        padding: 10px 44px 10px 12px;
+        font: inherit;
+        font-size: 1rem;
+        margin: 0;
+        color: var(--ink);
+        background: var(--page);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      .gate-show {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        padding: 6px;
+        color: var(--muted);
+        cursor: pointer;
+        line-height: 0;
+      }
+      .gate-show svg { width: 22px; height: 22px; }
+      .gate-show .eye-off { display: none; }
+      .gate-show.showing .eye-off { display: inline; }
+      .gate-show.showing .eye-on { display: none; }
+      .gate-card .btn { width: 100%; }
+      .gate-error { color: var(--loss); margin: 8px 0 0; font-weight: 600; }
+      .gate-or { color: var(--muted); margin: 10px 0 0; }
+      .gate-link {
+        display: block;
+        margin: 12px auto 0;
+        background: none;
+        border: 0;
+        padding: 4px;
+        color: var(--muted);
+        font: inherit;
+        font-size: 0.9rem;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      #gate-enrol .btn { margin-top: 8px; }
+      #gate-faceid-setup { margin-top: 10px; }
+      .gate-note { color: var(--muted); font-size: 0.9rem; margin: 10px 0 0; }
+
+    </style>
+  </head>
+  <body>
+<div id="gate" class="gate">
+      <div class="gate-card">
+        <img src="../assets/logo.png" alt="Fixture Pulse" alt="Fixture Pulse — every fixture. every change." />
+        <h1 class="gate-heading">Register</h1>
+        <p class="gate-subtitle"><span aria-hidden="true">&#9917;</span> Brickies Soccer School</p>
+        <p id="gate-intro">Enter the shared password to continue.</p>
+        <div id="gate-main">
+          <button id="gate-faceid" class="btn btn-primary" type="button" hidden>Log in with Face ID</button>
+          <p id="gate-or" class="gate-or" hidden>or use the password</p>
+          <div class="gate-password-wrap">
+            <input id="gate-password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" />
+            <button id="gate-show" class="gate-show" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
+          </div>
+          <button id="gate-enter" class="btn btn-primary" type="button">Enter</button>
+          <button id="gate-faceid-setup" class="btn btn-ghost" type="button" hidden>Set up Face ID on this device</button>
+          <p id="gate-faceid-note" class="gate-note" hidden></p>
+          <button id="gate-faceid-forget" class="gate-link" type="button" hidden>Remove Face ID from this device</button>
+        </div>
+        <div id="gate-enrol" hidden>
+          <p>You're in. On this device, you can log in with Face ID next time instead of typing the password.</p>
+          <p class="gate-note">Face ID is set up separately for each site, so enabling it on another Fixture Pulse page doesn't carry over &mdash; it needs enabling here too.</p>
+          <button id="gate-enrol-yes" class="btn btn-primary" type="button">Enable Face ID</button>
+          <button id="gate-enrol-no" class="btn btn-ghost" type="button">Not now</button>
+          <p id="gate-enrol-error" class="gate-error" hidden></p>
+        </div>
+        <p id="gate-error" class="gate-error" hidden>Wrong password &mdash; try again.</p>
+      </div>
+    </div>
+
+    
+    <div class="wrap">
+      <header>
+        <img src="../assets/logo.png" alt="Fixture Pulse" />
+        <img class="badge-img" src="assets/brickies-logo.jpg" alt="Brickies Soccer School" />
+        <p class="register-word">Register</p>
+      </header>
+
+      <div class="session-bar">
+        <div class="session-date" id="session-date">Loading…</div>
+        <select id="session-select" aria-label="Choose a session"></select>
+      </div>
+
+      <p class="error-banner" id="load-error" hidden>Could not load the register. Check your connection and reload the page.</p>
+
+      <div id="groups"></div>
+
+      <section aria-labelledby="new-h">
+        <h2 id="new-h">New Child</h2>
+        <div class="admin-box">
+          <label for="new-first">First name</label>
+          <input id="new-first" type="text" placeholder="e.g. Walter" autocomplete="off" />
+          <label for="new-surname">Surname</label>
+          <input id="new-surname" type="text" placeholder="e.g. White" autocomplete="off" />
+          <label for="new-group">Year group</label>
+          <select id="new-group">
+            <option value="">Choose a year group…</option>
+            <option value="nursery">Nursery</option>
+            <option value="reception">Reception</option>
+            <option value="yr1">Year 1</option>
+            <option value="yr2">Year 2</option>
+            <option value="yr3">Year 3</option>
+          </select>
+          <button id="new-add" class="btn btn-primary" type="button">Add child</button>
+          <p id="new-msg" class="form-msg" hidden></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="edit-h">
+        <h2 id="edit-h">Edit Child</h2>
+        <div class="admin-box">
+          <label for="edit-select">Child</label>
+          <select id="edit-select"></select>
+          <label for="edit-name">Full name</label>
+          <input id="edit-name" type="text" autocomplete="off" />
+          <button id="edit-save" class="btn btn-primary" type="button">Save name</button>
+          <p id="edit-msg" class="form-msg" hidden></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="remove-h">
+        <h2 id="remove-h">Remove Child</h2>
+        <div class="admin-box">
+          <label for="remove-select">Child</label>
+          <select id="remove-select"></select>
+          <button id="remove-btn" class="btn btn-danger" type="button">Remove child</button>
+          <p id="remove-msg" class="form-msg" hidden></p>
+        </div>
+      </section>
+
+      <footer>Brickies Soccer School Register - attendance only.</footer>
+    </div>
+
+    <script>
+      /* ---------- password gate (same scheme as the other Fixture Pulse pages,
+         but this page has its OWN password, its own session keys and a
+         30-minute idle logout instead of 5 minutes) ---------- */
+      (function () {
+        "use strict";
+        function $(id) { return document.getElementById(id); }
+        /* Password gate (a simple gate, not high security): SHA-256 of the
+           Soccer School Register page's own password - different from the
+           youth fixtures, senior fixtures and Woodstock bookings passwords.
+           To change the password, replace SITE_PASSWORD_HASH below with the
+           SHA-256 hex digest of the new one. */
+        var SITE_PASSWORD_HASH = "c5dc2640bb46ac3d6bb13fe453b20e82ce89957d1c0bfba0f8ba36f1225aa504";
+
+        function sha256hex(str) {
+          var buf = new TextEncoder().encode(str);
+          return crypto.subtle.digest("SHA-256", buf).then(function (hash) {
+            return Array.from(new Uint8Array(hash)).map(function (b) {
+              return ("0" + b.toString(16)).slice(-2);
+            }).join("");
+          });
+        }
+        /* Stay logged in for 30 minutes of activity; after 30 minutes idle the
+           password screen comes back. The timestamp lives in sessionStorage
+           (per tab), so closing the tab always logs out. */
+        var IDLE_MS = 30 * 60 * 1000;
+        var IDLE_CHECK_MS = 30 * 1000;
+        var idleWatching = false;
+        function authTs() {
+          try {
+            var t = parseInt(sessionStorage.getItem("fp-auth-at-register") || "0", 10);
+            return isNaN(t) ? 0 : t;
+          } catch (e) { return 0; }
+        }
+        function authed() {
+          var t = authTs();
+          return t > 0 && (Date.now() - t) < IDLE_MS;
+        }
+        function bumpActivity() {
+          if (!authed()) return;
+          try { sessionStorage.setItem("fp-auth-at-register", String(Date.now())); } catch (e) {}
+        }
+        /* ---------- Face ID (WebAuthn) device unlock ----------
+           Optional convenience on top of the password gate: after a password
+           login the user can enrol this device, and later logins on the same
+           device/browser offer a Face ID prompt instead of typing. The
+           credential id lives in localStorage and there is no server, so this
+           is the same trust level as the gate itself — a local unlock, not
+           high-security authentication. Enrolment is per device: enabling
+           Face ID on one phone does not enable it on another. */
+        var FACEID_KEY = "fp-faceid-cred-register";
+        var FACEID_SKIP_KEY = "fp-faceid-skip-register";
+        /* "Not now" is remembered for this tab session only. It used to be
+           kept in localStorage for good, so one tap permanently hid the
+           enrolment offer and the Face ID button could never appear; any
+           skip flag saved by that older version is cleared on load below. */
+        try { localStorage.removeItem(FACEID_SKIP_KEY); } catch (e) {}
+        function webauthnOK() {
+          return !!(window.isSecureContext && window.PublicKeyCredential &&
+            navigator.credentials && navigator.credentials.create && navigator.credentials.get);
+        }
+        function faceIdCredRaw() {
+          try { return localStorage.getItem(FACEID_KEY) || ""; } catch (e) { return ""; }
+        }
+        function faceIdEnrolled() { return !!faceIdCredRaw(); }
+        function faceIdSkipped() {
+          try { return sessionStorage.getItem(FACEID_SKIP_KEY) === "1"; } catch (e) { return false; }
+        }
+        function inEmbeddedView() {
+          try { return window.self !== window.top; } catch (e) { return true; }
+        }
+        function faceIdErrorMessage(err) {
+          var name = err && err.name ? err.name : "";
+          if (name === "NotAllowedError") {
+            return "Face ID didn't complete — if a prompt appeared, tap again and look at your phone straight away. If no prompt appeared, this view is blocking it: open this page in Safari, log in with the password, then set up Face ID there.";
+          }
+          if (name === "SecurityError" || name === "NotSupportedError") {
+            return "Face ID isn't available for this page in this browser view. Open this page in Safari to use Face ID — the password still works here.";
+          }
+          if (name === "InvalidStateError") {
+            return "Face ID is already set up for this site on this device — try logging in with Face ID.";
+          }
+          return "Face ID didn't work — you can try again, or carry on with the password.";
+        }
+        function randBytes(n) {
+          var b = new Uint8Array(n);
+          crypto.getRandomValues(b);
+          return b;
+        }
+        function bytesToB64url(buf) {
+          var bytes = new Uint8Array(buf);
+          var bin = "";
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+        function b64urlToBytes(s) {
+          s = s.replace(/-/g, "+").replace(/_/g, "/");
+          while (s.length % 4) s += "=";
+          var bin = atob(s);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return bytes;
+        }
+        function startIdleWatch() {
+          if (idleWatching) return;
+          idleWatching = true;
+          ["click", "keydown", "touchstart", "wheel"].forEach(function (ev) {
+            document.addEventListener(ev, bumpActivity, { passive: true });
+          });
+          document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) bumpActivity();
+          });
+          setInterval(function () { if ($("gate").hidden && !authed()) lock(); }, IDLE_CHECK_MS);
+        }
+        function unlock() {
+          try { sessionStorage.setItem("fp-auth-at-register", String(Date.now())); } catch (e) {}
+          $("gate-enrol").hidden = true;
+          $("gate-main").hidden = false;
+          $("gate").hidden = true;
+          startIdleWatch();
+        }
+        function refreshGateAuthUI() {
+          var supported = webauthnOK();
+          var enrolled = faceIdEnrolled() && supported;
+          $("gate-faceid").hidden = !enrolled;
+          $("gate-or").hidden = !enrolled;
+          $("gate-faceid-forget").hidden = !enrolled;
+          /* Until Face ID is set up on this page, offer setup right on the
+             gate (it asks for the password first). Previously the only way
+             in was a one-off prompt after a password login, so anyone who
+             missed it had no way to enable Face ID at all. */
+          $("gate-faceid-setup").hidden = !supported || enrolled;
+          var note = $("gate-faceid-note");
+          if (!supported) {
+            note.textContent = "Face ID isn't available in this browser view — the password still works. To use Face ID, open this page in Safari.";
+            note.hidden = false;
+          } else {
+            note.hidden = true;
+          }
+          $("gate-intro").textContent = enrolled
+            ? "Use Face ID or the shared password to continue."
+            : "Enter the shared password to continue.";
+          var enter = $("gate-enter");
+          enter.classList.toggle("btn-primary", !enrolled);
+          enter.classList.toggle("btn-ghost", enrolled);
+        }
+        function tryFaceId() {
+          if (!webauthnOK() || !faceIdEnrolled()) return;
+          navigator.credentials.get({
+            publicKey: {
+              challenge: randBytes(32),
+              rpId: location.hostname,
+              allowCredentials: [{ type: "public-key", id: b64urlToBytes(faceIdCredRaw()) }],
+              userVerification: "required",
+              timeout: 60000
+            }
+          }).then(function () {
+            unlock();
+          }).catch(function (err) {
+            $("gate-error").textContent = faceIdErrorMessage(err);
+            $("gate-error").hidden = false;
+          });
+        }
+        function showEnrol() {
+          $("gate-main").hidden = true;
+          $("gate-error").hidden = true;
+          $("gate-enrol-error").hidden = true;
+          $("gate-enrol").hidden = false;
+        }
+        function afterPassword() {
+          if (!webauthnOK() || faceIdEnrolled() || faceIdSkipped()) { unlock(); return; }
+          /* The enrolment offer is shown whenever the WebAuthn API exists.
+             It used to also require isUserVerifyingPlatformAuthenticator-
+             Available() to resolve true first; in in-app webviews that
+             check fails even on Face ID phones, so the offer was silently
+             skipped, nothing was ever enrolled, and the "Log in with
+             Face ID" button (shown only once enrolled) never appeared.
+             The enrolment attempt itself now reports any real problem. */
+          showEnrol();
+        }
+        function enrolFaceId() {
+          navigator.credentials.create({
+            publicKey: {
+              challenge: randBytes(32),
+              rp: { id: location.hostname, name: "Fixture Pulse Fixtures" },
+              user: { id: randBytes(16), name: "fixtures", displayName: "Fixtures" },
+              pubKeyCredParams: [
+                { type: "public-key", alg: -7 },
+                { type: "public-key", alg: -257 }
+              ],
+              authenticatorSelection: {
+                authenticatorAttachment: "platform",
+                residentKey: "preferred",
+                userVerification: "required"
+              },
+              timeout: 60000,
+              attestation: "none"
+            }
+          }).then(function (cred) {
+            /* Verify the credential id really was saved before claiming
+               success: in views where localStorage is blocked or cleared,
+               setItem can fail silently, which left Face ID "enabled" but
+               with nothing stored, so the login button never appeared. */
+            var id = bytesToB64url(cred.rawId);
+            var saved = false;
+            try {
+              localStorage.setItem(FACEID_KEY, id);
+              saved = localStorage.getItem(FACEID_KEY) === id;
+            } catch (e) { saved = false; }
+            if (!saved) {
+              var serr = $("gate-enrol-error");
+              serr.textContent = "Face ID was created but this browser view couldn't save it, so it wouldn't be there next time. Open this page in Safari and set up Face ID there instead.";
+              serr.hidden = false;
+              return;
+            }
+            try { sessionStorage.removeItem(FACEID_SKIP_KEY); } catch (e) {}
+            unlock();
+          }).catch(function (err) {
+            var el = $("gate-enrol-error");
+            el.textContent = faceIdErrorMessage(err);
+            el.hidden = false;
+          });
+        }
+        function lock() {
+          try { sessionStorage.removeItem("fp-auth-at-register"); } catch (e) {}
+          $("gate-password").value = "";
+          $("gate-enrol").hidden = true;
+          $("gate-main").hidden = false;
+          refreshGateAuthUI();
+          $("gate-error").textContent = faceIdEnrolled()
+            ? "Logged out after 30 minutes without activity — use Face ID or the password to get back in."
+            : "Logged out after 30 minutes without activity — enter the password again.";
+          $("gate-error").hidden = false;
+          $("gate").hidden = false;
+          if (!faceIdEnrolled()) $("gate-password").focus();
+        }
+        var gateWired = false;
+        function initGate(show) {
+          var gate = $("gate");
+          if (show !== false) gate.hidden = false;
+          refreshGateAuthUI();
+          if (gateWired) return;
+          gateWired = true;
+          var tryPass = function () {
+            var val = $("gate-password").value;
+            if (!val) return;
+            if (!window.crypto || !crypto.subtle) {
+              $("gate-error").textContent = "This browser can't check the password — try another browser.";
+              $("gate-error").hidden = false;
+              return;
+            }
+            sha256hex(val).then(function (hex) {
+              if (hex === SITE_PASSWORD_HASH) {
+                afterPassword();
+              } else {
+                $("gate-error").textContent = "Wrong password — try again.";
+                $("gate-error").hidden = false;
+                $("gate-password").value = "";
+                $("gate-password").focus();
+              }
+            });
+          };
+          $("gate-enter").addEventListener("click", tryPass);
+          $("gate-password").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); tryPass(); }
+          });
+          var showBtn = $("gate-show");
+          showBtn.addEventListener("click", function () {
+            var pw = $("gate-password");
+            var showing = pw.type === "text";
+            pw.type = showing ? "password" : "text";
+            showBtn.classList.toggle("showing", !showing);
+            showBtn.setAttribute("aria-pressed", String(!showing));
+            showBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+            pw.focus();
+          });
+          $("gate-faceid-setup").addEventListener("click", function () {
+            /* Setting up Face ID from the gate still requires the shared
+               password first — it uses whatever is typed in the box. */
+            var val = $("gate-password").value;
+            if (!val) {
+              $("gate-error").textContent = "Enter the password above first, then tap Set up Face ID.";
+              $("gate-error").hidden = false;
+              $("gate-password").focus();
+              return;
+            }
+            if (!window.crypto || !crypto.subtle) {
+              $("gate-error").textContent = "This browser can't check the password — try another browser.";
+              $("gate-error").hidden = false;
+              return;
+            }
+            sha256hex(val).then(function (hex) {
+              if (hex === SITE_PASSWORD_HASH) {
+                $("gate-error").hidden = true;
+                showEnrol();
+              } else {
+                $("gate-error").textContent = "Wrong password — try again.";
+                $("gate-error").hidden = false;
+                $("gate-password").value = "";
+                $("gate-password").focus();
+              }
+            });
+          });
+          $("gate-faceid").addEventListener("click", tryFaceId);
+          $("gate-faceid-forget").addEventListener("click", function () {
+            try { localStorage.removeItem(FACEID_KEY); } catch (e) {}
+            refreshGateAuthUI();
+            $("gate-error").textContent = "Face ID removed from this device.";
+            $("gate-error").hidden = false;
+          });
+          $("gate-enrol-yes").addEventListener("click", enrolFaceId);
+          $("gate-enrol-no").addEventListener("click", function () {
+            try { sessionStorage.setItem(FACEID_SKIP_KEY, "1"); } catch (e) {}
+            unlock();
+          });
+          if (show !== false && !faceIdEnrolled()) $("gate-password").focus();
+        }
+        function initGateOnLoad() {
+          if (!authed()) { initGate(true); return; }
+          initGate(false);
+          $("gate").hidden = true;
+          startIdleWatch();
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initGateOnLoad);
+        } else {
+          initGateOnLoad();
+        }
+      })();
+    </script>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
