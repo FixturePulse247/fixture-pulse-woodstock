@@ -198,8 +198,7 @@
       if (!kids.length) return;
       var sec = document.createElement("section");
       var h = document.createElement("h2");
-      var groupIn = kids.filter(function (c) { return !!marks[c.id + "|" + currentDate]; }).length;
-      h.textContent = g.label + " - " + groupIn + " of " + kids.length + " in";
+      h.textContent = g.label;
       sec.appendChild(h);
       var ul = document.createElement("ul");
       ul.className = "list";
