@@ -167,10 +167,18 @@
     });
   }
 
+  var userPickedDate = false;
   function pickCurrentSession() {
-    if (currentDate && sessions.indexOf(currentDate) >= 0) return;
-    var t = todayISO();
-    currentDate = firstSessionOnOrAfter(t) || sessions[sessions.length - 1] || null;
+    if (userPickedDate && currentDate && sessions.indexOf(currentDate) >= 0) return;
+    /* Default session rolls forward every Sunday at 06:00: a Saturday
+       stays on the page until 06:00 the next morning, then the page
+       moves on to the following Saturday. */
+    var now = new Date();
+    if (now.getDay() === 0 && now.getHours() < 6) now.setDate(now.getDate() - 1);
+    var m = String(now.getMonth() + 1); if (m.length < 2) m = "0" + m;
+    var day = String(now.getDate()); if (day.length < 2) day = "0" + day;
+    var eff = now.getFullYear() + "-" + m + "-" + day;
+    currentDate = firstSessionOnOrAfter(eff) || sessions[sessions.length - 1] || null;
   }
 
   function render() {
@@ -293,6 +301,7 @@
 
   function init() {
     $("session-select").addEventListener("change", function () {
+      userPickedDate = true;
       currentDate = this.value;
       render();
     });
