@@ -312,7 +312,8 @@
     });
 
     $("edit-select").addEventListener("change", function () {
-      var chosen = children.filter(function (c) { return String(c.id) === this.value; })[0];
+      var val = this.value;
+      var chosen = children.filter(function (c) { return String(c.id) === val; })[0];
       $("edit-name").value = chosen ? chosen.name : "";
       msg("edit-msg", "");
     });
