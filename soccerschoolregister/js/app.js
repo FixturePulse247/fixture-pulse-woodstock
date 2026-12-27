@@ -334,6 +334,9 @@
     });
 
     loadAll().then(render);
+    setTimeout(function () {
+      if (!loadError && children.length === 0) { loadError = true; render(); }
+    }, 12000);
     setInterval(function () {
       if (document.hidden) return;
       loadAll().then(render).catch(function () {});
