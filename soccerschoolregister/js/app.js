@@ -206,14 +206,14 @@
         var att = document.createElement("button");
         att.type = "button";
         att.className = "btn att-btn" + (status === "present" ? " on" : "");
-        att.textContent = status === "present" ? "Attended ✓" : "Attended";
+        att.textContent = status === "present" ? "✓ Attended" : "Attended";
         att.addEventListener("click", function () { toggleMark(c, "present"); });
         btns.appendChild(att);
         if (tasterEligible(c, currentDate)) {
           var tas = document.createElement("button");
           tas.type = "button";
           tas.className = "btn taster-btn" + (status === "taster" ? " on" : "");
-          tas.textContent = status === "taster" ? "Taster ✓" : "Taster";
+          tas.textContent = status === "taster" ? "✓ Taster" : "Taster";
           tas.addEventListener("click", function () { toggleMark(c, "taster"); });
           btns.appendChild(tas);
         }
