@@ -121,6 +121,18 @@
     if (ra !== rb) return ra - rb;
     return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
   }
+  /* Coaches Children group only: order by surname (the last word before
+     the year tag), then by full name - keeps siblings together. */
+  function surnameOf(name) {
+    var base = name.replace(/\s*\([^)]*\)\s*$/, "");
+    var parts = base.split(/\s+/);
+    return (parts.length > 1 ? parts[parts.length - 1] : base).toLowerCase();
+  }
+  function bySurnameThenName(a, b) {
+    var sa = surnameOf(a.name), sb = surnameOf(b.name);
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  }
   function firstSessionOnOrAfter(isoDate) {
     for (var i = 0; i < sessions.length; i++) if (sessions[i] >= isoDate) return sessions[i];
     return null;
@@ -202,7 +214,7 @@
     var wrap = $("groups");
     wrap.innerHTML = "";
     GROUPS.forEach(function (g) {
-      var kids = children.filter(function (c) { return groupOf(c) === g.key; }).sort(byAgeThenName);
+      var kids = children.filter(function (c) { return groupOf(c) === g.key; }).sort(g.key === "coach" ? bySurnameThenName : byAgeThenName);
       if (!kids.length) return;
       var sec = document.createElement("section");
       var h = document.createElement("h2");
