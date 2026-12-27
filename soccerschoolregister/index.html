@@ -146,7 +146,8 @@
       }
       .child-row.on-present { background: var(--paid-soft); border-color: #b9d9bc; }
       .child-row.on-taster { background: var(--taster-soft); border-color: #ecd28f; }
-      .child-name { font-family: "Archivo", sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+      .child-name { font-family: "Archivo", sans-serif; font-size: 15px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+      @media (max-width: 380px) { .child-name { font-size: 13.5px; } }
       .manage { margin-top: 28px; }
       .manage summary {
         font-family: "Archivo", sans-serif;
