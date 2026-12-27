@@ -38,6 +38,17 @@ alter table public.register_children enable row level security;
 alter table public.register_sessions enable row level security;
 alter table public.register_attendance enable row level security;
 
+-- Table-level grants for the anon role. RLS policies alone are not
+-- enough: PostgREST checks the GRANT first and returns 42501
+-- "permission denied" without it (found 27 Dec 2026 - the bookings
+-- table works because it has these grants). The one-time fix for a
+-- database already created from the earlier version of this file is
+-- scripts/register_grants_fix.sql.
+grant select, insert, update, delete on public.register_children   to anon;
+grant select, insert, update, delete on public.register_sessions   to anon;
+grant select, insert, update, delete on public.register_attendance to anon;
+grant usage, select on all sequences in schema public to anon;
+
 -- Public anon access, mirroring the bookings table's approach.
 create policy "register_children anon read"   on public.register_children for select to anon using (true);
 create policy "register_children anon insert" on public.register_children for insert to anon with check (true);
