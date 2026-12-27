@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Email match officials</title>
+    <style>
+      body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 32px 20px; background: #ffffff; color: #0a0a0a; text-align: center; }
+      h1 { font-size: 1.3rem; margin: 0 0 10px; }
+      p { color: #5b6b78; line-height: 1.5; }
+      a.button { display: inline-block; margin-top: 14px; padding: 14px 22px; background: #00a5ff; color: #ffffff; font-weight: 600; text-decoration: none; border-radius: 10px; }
+      .addrs { margin-top: 18px; font-size: 0.95rem; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <h1>Opening your email…</h1>
+    <p id="msg">Your email app should open with the officials filled in.</p>
+    <p><a class="button" id="openBtn" href="#">Open email</a></p>
+    <p class="addrs" id="addrs"></p>
+    <script>
+      var params = new URLSearchParams(window.location.search);
+      var to = (params.get("to") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean).join(",");
+      var subject = params.get("subject") || "";
+      var mailto = "mailto:" + to + (subject ? "?subject=" + encodeURIComponent(subject) : "");
+      var btn = document.getElementById("openBtn");
+      btn.href = mailto;
+      document.getElementById("addrs").textContent = to ? ("Officials: " + to.replace(/,/g, ", ")) : "";
+      if (!to) {
+        document.getElementById("msg").textContent = "No official email addresses were supplied.";
+        btn.style.display = "none";
+      } else {
+        window.location.replace(mailto);
+      }
+    </script>
+  </body>
+</html>
