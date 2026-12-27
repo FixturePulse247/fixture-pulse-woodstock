@@ -114,6 +114,13 @@
     if (child.is_coach_child) return "coach";
     return child.year_group || "other";
   }
+  var YEAR_RANK = { nursery: 0, reception: 1, yr1: 2, yr2: 3, yr3: 4 };
+  function byAgeThenName(a, b) {
+    var ra = YEAR_RANK[a.year_group] != null ? YEAR_RANK[a.year_group] : 5;
+    var rb = YEAR_RANK[b.year_group] != null ? YEAR_RANK[b.year_group] : 5;
+    if (ra !== rb) return ra - rb;
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  }
   function firstSessionOnOrAfter(isoDate) {
     for (var i = 0; i < sessions.length; i++) if (sessions[i] >= isoDate) return sessions[i];
     return null;
@@ -185,7 +192,7 @@
     var wrap = $("groups");
     wrap.innerHTML = "";
     GROUPS.forEach(function (g) {
-      var kids = children.filter(function (c) { return groupOf(c) === g.key; });
+      var kids = children.filter(function (c) { return groupOf(c) === g.key; }).sort(byAgeThenName);
       if (!kids.length) return;
       var sec = document.createElement("section");
       var h = document.createElement("h2");
