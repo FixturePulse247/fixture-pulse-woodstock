@@ -60,15 +60,17 @@ PITCH_SIZE = {1: "11v11", 2: "9v9", 3: "11v11", 4: "7v7", 5: "5v5", 6: "3v3"}
 # their own club's invoice, never in the Youth totals.
 # Sources: FA Full-Time team pages, checked 4 Dec 2026.
 # - Valley (Medway Area Sunday Football League): home games on Pitch 3,
-#   10:30 kick-off. Only one home fixture is listed so far
-#   (Sun 17 Jan 2027 vs Caspian Tigers First, cup); add more here as
-#   Full-Time confirms them.
+#   10:30 kick-off. Sun 10 Jan 2027 vs Park Regis NEO (league). The
+#   Sun 17 Jan 2027 cup game vs Caspian Tigers First that Full-Time
+#   listed on 4 Dec has since been removed there - Valley are away at
+#   Wigmore that day (checked 29 Dec 2026); add more here as Full-Time
+#   confirms them.
 # - Ladies (South East Counties Women's Football League): home games on the
 #   Main Pitch, 14:00 kick-off on Sundays, at Woodstock Park.
 EXTRA_FIXTURES = [
     {
-        "id": "2027-01-17-Sittingbourne Valley-10:30",
-        "date": "2027-01-17",
+        "id": "2027-01-10-Sittingbourne Valley-10:30",
+        "date": "2027-01-10",
         "day": "Sun",
         "team": "Sittingbourne Valley",
         "manager": "Paul Hewish",
@@ -76,7 +78,7 @@ EXTRA_FIXTURES = [
         "size": "11v11",
         "pitch": 3,
         "ko": "10:30",
-        "opposition": "Caspian Tigers First",
+        "opposition": "Park Regis NEO",
         "venue": "W",
         "priceNet": 55,
         "club": "valley",

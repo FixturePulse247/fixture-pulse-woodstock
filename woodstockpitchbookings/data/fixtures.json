@@ -1665,6 +1665,21 @@
       "club": "youth"
     },
     {
+      "id": "2027-01-10-Sittingbourne Valley-10:30",
+      "date": "2027-01-10",
+      "day": "Sun",
+      "team": "Sittingbourne Valley",
+      "manager": "Paul Hewish",
+      "league": "Medway Area Sunday Football League",
+      "size": "11v11",
+      "pitch": 3,
+      "ko": "10:30",
+      "opposition": "Park Regis NEO",
+      "venue": "W",
+      "priceNet": 55,
+      "club": "valley"
+    },
+    {
       "id": "2027-01-10-U11 Blue-11:00",
       "date": "2027-01-10",
       "day": "Sun",
@@ -1677,6 +1692,21 @@
       "opposition": "Barming Youth U11",
       "venue": "W",
       "priceNet": 45,
+      "club": "youth"
+    },
+    {
+      "id": "2027-01-10-U15 Red-12:30",
+      "date": "2027-01-10",
+      "day": "Sun",
+      "team": "U15 Red",
+      "manager": "Gary Brown",
+      "league": "Kent Youth League",
+      "size": "11v11",
+      "pitch": 3,
+      "ko": "12:30",
+      "opposition": "Kennington Juniors U15",
+      "venue": "",
+      "priceNet": 55,
       "club": "youth"
     },
     {
@@ -1693,21 +1723,6 @@
       "venue": "W",
       "priceNet": 100,
       "club": "ladies"
-    },
-    {
-      "id": "2027-01-10-U15 Red-12:30",
-      "date": "2027-01-10",
-      "day": "Sun",
-      "team": "U15 Red",
-      "manager": "Gary Brown",
-      "league": "Kent Youth League",
-      "size": "11v11",
-      "pitch": 3,
-      "ko": "12:30",
-      "opposition": "Kennington Juniors U15",
-      "venue": "",
-      "priceNet": 55,
-      "club": "youth"
     },
     {
       "id": "2027-01-16-U12 Red-09:30",
@@ -1770,19 +1785,19 @@
       "club": "youth"
     },
     {
-      "id": "2027-01-17-Sittingbourne Valley-10:30",
+      "id": "2027-01-17-U14 Red-12:30",
       "date": "2027-01-17",
       "day": "Sun",
-      "team": "Sittingbourne Valley",
-      "manager": "Paul Hewish",
-      "league": "Medway Area Sunday Football League",
+      "team": "U14 Red",
+      "manager": "Kev Welsh",
+      "league": "Kent Youth League",
       "size": "11v11",
       "pitch": 3,
-      "ko": "10:30",
-      "opposition": "Caspian Tigers First",
-      "venue": "W",
+      "ko": "12:30",
+      "opposition": "Folkestone Invicta Youth U14",
+      "venue": "",
       "priceNet": 55,
-      "club": "valley"
+      "club": "youth"
     },
     {
       "id": "2027-01-17-U13 Red-13:00",
@@ -1797,21 +1812,6 @@
       "opposition": "Rainham 84 Youth Invicta",
       "venue": "W",
       "priceNet": 50,
-      "club": "youth"
-    },
-    {
-      "id": "2027-01-17-U14 Red-12:30",
-      "date": "2027-01-17",
-      "day": "Sun",
-      "team": "U14 Red",
-      "manager": "Kev Welsh",
-      "league": "Kent Youth League",
-      "size": "11v11",
-      "pitch": 3,
-      "ko": "12:30",
-      "opposition": "Folkestone Invicta Youth U14",
-      "venue": "",
-      "priceNet": 55,
       "club": "youth"
     },
     {
@@ -2010,6 +2010,21 @@
       "club": "youth"
     },
     {
+      "id": "2027-02-07-U15 Red-12:30",
+      "date": "2027-02-07",
+      "day": "Sun",
+      "team": "U15 Red",
+      "manager": "Gary Brown",
+      "league": "Kent Youth League",
+      "size": "11v11",
+      "pitch": 3,
+      "ko": "12:30",
+      "opposition": "Sheppey United U15",
+      "venue": "",
+      "priceNet": 55,
+      "club": "youth"
+    },
+    {
       "id": "2027-02-07-U13 Red-13:00",
       "date": "2027-02-07",
       "day": "Sun",
@@ -2038,21 +2053,6 @@
       "venue": "W",
       "priceNet": 100,
       "club": "ladies"
-    },
-    {
-      "id": "2027-02-07-U15 Red-12:30",
-      "date": "2027-02-07",
-      "day": "Sun",
-      "team": "U15 Red",
-      "manager": "Gary Brown",
-      "league": "Kent Youth League",
-      "size": "11v11",
-      "pitch": 3,
-      "ko": "12:30",
-      "opposition": "Sheppey United U15",
-      "venue": "",
-      "priceNet": 55,
-      "club": "youth"
     },
     {
       "id": "2027-02-09-Sittingbourne FC-19:45",
