@@ -2572,7 +2572,7 @@
         </section>
       </div>
 
-      <footer>Fixtures from FA Full-Time and GotSport - Updated Thu 31 Dec 2026</footer>
+      <footer id="page-footer">Fixtures from FA Full-Time - Updated Thu 31 Dec 2026</footer>
     </div>
     <script>
       /* ---------- shared password gate (same as the Woodstock pitch booking site) ----------
@@ -2943,6 +2943,8 @@
         var viewJplU12Red = document.getElementById('view-jplu12red');
         var viewJplU14Black = document.getElementById('view-jplu14black');
         var viewJplU15Warriors = document.getElementById('view-jplu15warriors');
+        var footer = document.getElementById('page-footer');
+        var jplTeams = ['jplu10blue', 'jplu10green', 'jplu11yellow', 'jplu12green', 'jplu12red', 'jplu14black', 'jplu15warriors'];
         function showTeam(value) {
           viewU18.hidden = value !== 'u18';
           viewU18Prem.hidden = value !== 'u18prem';
@@ -2981,6 +2983,9 @@
           viewJplU12Red.hidden = value !== 'jplu12red';
           viewJplU14Black.hidden = value !== 'jplu14black';
           viewJplU15Warriors.hidden = value !== 'jplu15warriors';
+          footer.textContent = jplTeams.indexOf(value) !== -1
+            ? 'Fixtures from GotSport - Updated Thu 31 Dec 2026'
+            : 'Fixtures from FA Full-Time - Updated Thu 31 Dec 2026';
         }
         select.addEventListener('change', function () { showTeam(select.value); });
         showTeam(select.value);
