@@ -82,7 +82,7 @@
       .badge-img { height: 114px; width: auto; max-width: 88vw; display: block; margin: 0 auto; }
       .part-of { text-align: center; padding: 30px 0 22px; }
       .part-of p { font-size: 13px; letter-spacing: 0.18em; color: #8a8a8a; margin: 0 0 10px; }
-      .part-of img { height: 44px; width: auto; max-width: 70vw; display: block; margin: 0 auto; }
+      footer.part-of img { height: 44px; width: auto; max-width: 70vw; display: block; margin: 0 auto; }
       .register-word {
         text-align: left;
         font-family: "Inter", sans-serif;
@@ -334,9 +334,8 @@
   <body>
 <div id="gate" class="gate">
       <div class="gate-card">
-        <img src="/assets/logo.png" alt="Fixture Pulse" />
+        <img src="/soccerschoolregister/assets/brickies-logo-v3.png" alt="Brickies Soccer School" />
         <h1 class="gate-heading">Register</h1>
-        <p class="gate-subtitle"><span aria-hidden="true">&#9917;</span> Brickies Soccer School</p>
         <p id="gate-intro">Enter the shared password to continue.</p>
         <div id="gate-main">
           <button id="gate-faceid" class="btn btn-primary" type="button" hidden>Log in with Face ID</button>
@@ -358,6 +357,10 @@
           <button id="gate-enrol-no" class="btn btn-ghost" type="button">Not now</button>
           <p id="gate-enrol-error" class="gate-error" hidden></p>
         </div>
+        <footer class="part-of">
+          <p>Part of...</p>
+          <img src="/assets/logo.png" alt="Fixture Pulse" />
+        </footer>
       </div>
     </div>
 
