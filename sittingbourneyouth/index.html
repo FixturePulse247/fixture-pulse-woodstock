@@ -457,6 +457,9 @@
               <option value="jplu14black">U14 Black</option>
               <option value="jplu15warriors">U15 Warriors</option>
             </optgroup>
+            <optgroup label="Sittingbourne Valley">
+              <option value="valley">Sittingbourne Valley</option>
+            </optgroup>
           </select>
         </div>
       </div>
@@ -2719,6 +2722,72 @@
         </section>
       </div>
 
+      <!-- Sittingbourne Valley view -->
+      <div id="view-valley" hidden>
+        <div class="title-block">
+          <p class="subtitle">Medway Area Sunday Football League - Premier Division</p>
+          <p class="manager"><span>Manager:</span> Paul Hewish</p>
+          <p class="manager"><span>Secretary:</span></p>
+          <p class="manager">Woodstock - Pitch 3</p>
+          <p class="manager">11v11</p>
+        </div>
+
+        <section aria-labelledby="fixtures-h-valley">
+          <h2 id="fixtures-h-valley">Fixtures</h2>
+          <ul class="list">
+            <li class="row next">
+              <div class="when"><div class="date">Sun 3 Jan</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match">Thamesview FC Thamesview</div>
+              </div>
+              <div class="tags"><span class="tag next-tag">Next match</span><span class="tag cup">Cup</span><span class="tag away">Away</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">Sun 10 Jan</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match home">Park Regis NEO</div>
+              </div>
+              <div class="tags"><span class="tag home">Home</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">Sun 17 Jan</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match">Wigmore 1st</div>
+              </div>
+              <div class="tags"><span class="tag away">Away</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">Sun 24 Jan</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match">Wigmore 1st</div>
+              </div>
+              <div class="tags"><span class="tag cup">Cup</span><span class="tag away">Away</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">Sun 14 Mar</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match">Park Regis NEO</div>
+              </div>
+              <div class="tags"><span class="tag cup">Cup</span><span class="tag away">Away</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">Sun 11 Apr</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match">Medway Invicta First</div>
+              </div>
+              <div class="tags"><span class="tag cup">Cup</span><span class="tag away">Away</span></div>
+            </li>
+            <li class="row">
+              <div class="when"><div class="date">TBC</div><div class="ko">10:30 KO</div></div>
+              <div class="what">
+                <div class="match home">Caspian Tigers First</div>
+              </div>
+              <div class="tags"><span class="tag cup">Cup</span><span class="tag home">Home</span></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
       <footer id="page-footer">Fixtures from FA Full-Time - Updated Fri 1 Jan 2027</footer>
     </div>
     <script>
@@ -3090,6 +3159,7 @@
         var viewJplU12Red = document.getElementById('view-jplu12red');
         var viewJplU14Black = document.getElementById('view-jplu14black');
         var viewJplU15Warriors = document.getElementById('view-jplu15warriors');
+        var viewValley = document.getElementById('view-valley');
         var footer = document.getElementById('page-footer');
         var jplTeams = ['jplu10blue', 'jplu10green', 'jplu11yellow', 'jplu12green', 'jplu12red', 'jplu14black', 'jplu15warriors'];
         function showTeam(value) {
@@ -3130,6 +3200,7 @@
           viewJplU12Red.hidden = value !== 'jplu12red';
           viewJplU14Black.hidden = value !== 'jplu14black';
           viewJplU15Warriors.hidden = value !== 'jplu15warriors';
+          viewValley.hidden = value !== 'valley';
           footer.textContent = jplTeams.indexOf(value) !== -1
             ? 'Fixtures from GotSport - Updated Fri 1 Jan 2027'
             : 'Fixtures from FA Full-Time - Updated Fri 1 Jan 2027';
