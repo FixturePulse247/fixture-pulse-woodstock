@@ -112,6 +112,15 @@
       document.getElementById('pnLockup').style.display = 'block';
       document.body.classList.add('pn-dark');
       document.title = 'Pulse Network';
+      var touch = document.createElement('link');
+      touch.rel = 'apple-touch-icon';
+      touch.href = 'assets/pulse-network-icon.png';
+      document.head.appendChild(touch);
+      var fav = document.createElement('link');
+      fav.rel = 'icon';
+      fav.type = 'image/png';
+      fav.href = 'assets/pulse-network-icon.png';
+      document.head.appendChild(fav);
     }
   </script>
   
