@@ -79,7 +79,10 @@
         color: var(--ink);
       }
       /* ---------- Register page (space-version styling) ---------- */
-      .badge-img { height: 88px; width: auto; max-width: 70vw; display: block; margin: 0; }
+      .badge-img { height: 114px; width: auto; max-width: 88vw; display: block; margin: 0 auto; }
+      .part-of { text-align: center; padding: 30px 0 22px; }
+      .part-of p { font-size: 13px; letter-spacing: 0.18em; color: #8a8a8a; margin: 0 0 10px; }
+      .part-of img { height: 44px; width: auto; max-width: 70vw; display: block; margin: 0 auto; }
       .register-word {
         text-align: left;
         font-family: "Inter", sans-serif;
@@ -361,10 +364,7 @@
     
     <div class="wrap">
       <header>
-        <img src="/assets/logo.png" alt="Fixture Pulse" />
-        <div class="header-row">
-          <img class="badge-img" src="/soccerschoolregister/assets/brickies-logo-v3.png" alt="Brickies Soccer School" />
-        </div>
+        <img class="badge-img" src="/soccerschoolregister/assets/brickies-logo-v3.png" alt="Brickies Soccer School" />
       </header>
 
       <div class="session-bar">
@@ -418,6 +418,11 @@
           <p id="remove-msg" class="form-msg" hidden></p>
         </div>
       </section>
+
+      <footer class="part-of">
+        <p>Part of...</p>
+        <img src="/assets/logo.png" alt="Fixture Pulse" />
+      </footer>
 
     </div>
 
