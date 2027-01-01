@@ -557,7 +557,7 @@
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     var titleY = 18, subY = 25, tableY = 31;
     if (logo) {
-      doc.addImage(logo, "PNG", 14, 8, 55, 12.0);
+      doc.addImage(logo, "PNG", 14, 8, 55, 12.1);
       titleY = 28; subY = 35; tableY = 41;
     }
     doc.setFont("helvetica", "bold");
@@ -635,7 +635,7 @@
     var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     var titleY = 18, subY = 25, cy = 38;
     if (logo) {
-      doc.addImage(logo, "PNG", 14, 8, 55, 12.0);
+      doc.addImage(logo, "PNG", 14, 8, 55, 12.1);
       titleY = 28; subY = 35; cy = 44;
     }
     doc.setFont("helvetica", "bold");
