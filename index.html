@@ -6,7 +6,7 @@
 <title>Fixture Pulse</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -20,6 +20,18 @@
     padding: 48px 20px 40px;
   }
   .logo { width: min(430px, 90vw); height: auto; }
+  .pn-lockup { width: min(430px, 90vw); text-align: center; display: none; }
+  .pn-lockup .pn-word {
+    font-family: 'Archivo', sans-serif; font-weight: 900;
+    font-size: min(52px, 9.8vw); line-height: 1; white-space: nowrap;
+  }
+  .pn-lockup .pn-word .silver { color: #999999; }
+  .pn-lockup .pn-word .black { color: #000000; }
+  .pn-lockup svg { width: min(420px, 82%); height: auto; display: block; margin: 8px auto 0; }
+  .pn-lockup .pn-strap {
+    font-family: 'Archivo', sans-serif; font-weight: 600; color: #000;
+    font-size: min(15px, 3.4vw); letter-spacing: 0.28em; margin-top: 8px;
+  }
   .cards {
     margin-top: 44px;
     display: flex;
@@ -82,7 +94,19 @@
 </style>
 </head>
 <body>
-  <img src="assets/logo.png" alt="Fixture Pulse — every fixture. every change." class="logo" width="430" height="95">
+  <img src="assets/logo.png" alt="Fixture Pulse — every fixture. every change." class="logo" id="fpLogo" width="430" height="95">
+  <div class="pn-lockup" id="pnLockup" role="img" aria-label="Pulse Network - one network. every pulse.">
+    <div class="pn-word"><span class="silver">PULSE</span> <span class="black">NETWORK</span></div>
+    <svg viewBox="0 0 420 28" aria-hidden="true"><path d="M0 14 H150 L162 4 L176 24 L188 14 H420" fill="none" stroke="#999999" stroke-width="4"/></svg>
+    <div class="pn-strap">one network. every pulse.</div>
+  </div>
+  <script>
+    if (/(^|\.)thepulsenetwork\.co\.uk$/i.test(location.hostname)) {
+      document.getElementById('fpLogo').style.display = 'none';
+      document.getElementById('pnLockup').style.display = 'block';
+      document.title = 'Pulse Network';
+    }
+  </script>
   
 
   <div class="cards">
