@@ -73,10 +73,11 @@
     color: #33101f; font-family: "Archivo", sans-serif;
   }
   .day h2 {
-    font-family: "Monoton", cursive; font-weight: 400; font-size: clamp(17px, 5.6vw, 26px); text-align: center;
+    font-family: "Monoton", cursive; font-weight: 400; font-size: 19px; text-align: center;
     letter-spacing: .03em; color: #e0218a; margin-bottom: 12px; white-space: nowrap;
     text-shadow: 0 0 6px rgba(224, 33, 138, .55), 0 0 16px rgba(224, 33, 138, .4);
   }
+  @media (min-width: 640px) { .day h2 { font-size: 26px; } }
   .item {
     display: flex; justify-content: space-between; align-items: baseline;
     gap: 12px; padding: 10px 0; border-top: 1px solid #f0c3d2;
@@ -348,7 +349,7 @@
     <div class="item"><span class="title">Fly home</span><span class="time">20:55</span></div>
   </div>
 
-  <footer>Updated 1 January 2027<br>19:48</footer>
+  <footer>Updated 1 January 2027<br>19:49</footer>
 </div>
 <script>
       /* ---------- shared password gate (same as the Woodstock pitch booking site) ----------
