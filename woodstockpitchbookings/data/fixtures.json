@@ -1605,21 +1605,6 @@
    "club": "youth"
   },
   {
-   "id": "2027-01-09-U12 Green-11:00",
-   "date": "2027-01-09",
-   "day": "Sat",
-   "team": "U12 Green",
-   "manager": "Tom Waller",
-   "league": "JPL",
-   "size": "9v9",
-   "pitch": 2,
-   "ko": "11:00",
-   "opposition": "FIXTURE",
-   "venue": "",
-   "priceNet": 50,
-   "club": "youth"
-  },
-  {
    "id": "2027-01-10-U11 Red-09:30",
    "date": "2027-01-10",
    "day": "Sun",
@@ -1886,21 +1871,6 @@
    "ko": "13:00",
    "opposition": "Big Bear U13",
    "venue": "W",
-   "priceNet": 50,
-   "club": "youth"
-  },
-  {
-   "id": "2027-01-30-U12 Green-11:00",
-   "date": "2027-01-30",
-   "day": "Sat",
-   "team": "U12 Green",
-   "manager": "Tom Waller",
-   "league": "JPL",
-   "size": "9v9",
-   "pitch": 2,
-   "ko": "11:00",
-   "opposition": "FIXTURE",
-   "venue": "",
    "priceNet": 50,
    "club": "youth"
   },
