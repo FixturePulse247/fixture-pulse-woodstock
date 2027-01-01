@@ -366,10 +366,10 @@
             }).join("");
           });
         }
-        /* Stay logged in for 5 minutes of activity; after 5 minutes idle the
+        /* Stay logged in for 30 minutes of activity; after 30 minutes idle the
            password screen comes back. The timestamp lives in sessionStorage
            (per tab), so closing the tab always logs out. */
-        var IDLE_MS = 5 * 60 * 1000;
+        var IDLE_MS = 30 * 60 * 1000;
         var IDLE_CHECK_MS = 30 * 1000;
         var idleWatching = false;
         function authTs() {
