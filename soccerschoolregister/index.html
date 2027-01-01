@@ -260,7 +260,12 @@
         width: 100%;
         max-width: 420px;
         text-align: center;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 96px);
+        min-height: calc(100dvh - 96px);
       }
+      .gate-card footer.part-of { margin-top: auto; }
       .gate-card img { width: min(360px, 88vw); height: auto; display: block; margin: 0 auto; }
       .gate-heading {
         font-family: "Archivo", sans-serif;
