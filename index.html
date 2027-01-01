@@ -33,6 +33,9 @@
     font-family: 'Archivo', sans-serif; font-weight: 600; color: #000;
     font-size: min(15px, 3.4vw); letter-spacing: 0.28em; margin-top: 8px;
   }
+  body.pn-dark { background: #000000; }
+  body.pn-dark .pn-lockup .pn-word .black { color: #ffffff; }
+  body.pn-dark .pn-lockup .pn-strap { color: #ffffff; }
   .cards {
     margin-top: 44px;
     display: flex;
@@ -107,6 +110,7 @@
     if (/(^|\.)thepulsenetwork\.co\.uk$/i.test(location.hostname)) {
       document.getElementById('fpLogo').style.display = 'none';
       document.getElementById('pnLockup').style.display = 'block';
+      document.body.classList.add('pn-dark');
       document.title = 'Pulse Network';
     }
   </script>
