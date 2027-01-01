@@ -182,7 +182,7 @@
           <button id="gate-faceid" class="btn btn-primary" type="button" hidden>Log in with Face ID</button>
           <p id="gate-or" class="gate-or" hidden>or use the password</p>
           <div class="gate-password-wrap">
-            <input id="gate-password" type="password" inputmode="numeric" placeholder="Password" autocomplete="current-password" aria-label="Password" />
+            <input id="gate-password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password" />
             <button id="gate-show" class="gate-show" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
           </div>
           <button id="gate-enter" class="btn btn-primary" type="button">Enter</button>
@@ -290,7 +290,7 @@
            the shared password — the same password as the Woodstock pitch
            booking site. To change the password, replace this with the SHA-256
            hex digest of the new one. */
-        var SITE_PASSWORD_HASH = "b8d6c1a51d94240e3cb1a0cf60fb0ea1027a935e45d55876e76e2a0e6183a12d";
+        var SITE_PASSWORD_HASH = "5bbf27eac790e526f42b6ac21132b2200e31f7ab718eb259f8f2c7389b1544bd";
 
         function sha256hex(str) {
           var buf = new TextEncoder().encode(str);
