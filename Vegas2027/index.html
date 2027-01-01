@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vegas 2027 - Trip Itinerary</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #160a18;
+    color: #fdf3f7;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 8px; }
+  h1 {
+    font-size: 42px; letter-spacing: 2px; font-weight: 800;
+    color: #ff5da2;
+    text-shadow: 0 0 18px rgba(255, 45, 135, .55);
+  }
+  .dates { color: #ffd7e8; font-size: 17px; margin-top: 6px; }
+  .hotel {
+    margin: 18px auto 26px; text-align: center;
+    background: #241026; border: 1px solid #ff5da2;
+    border-radius: 14px; padding: 14px 18px;
+    box-shadow: 0 0 14px rgba(255, 45, 135, .25);
+  }
+  .hotel .name { font-size: 20px; font-weight: 700; color: #ffb3d1; }
+  .hotel .sub { font-size: 14px; color: #e8c9da; margin-top: 4px; }
+  .day {
+    background: #1f0d24; border: 1px solid #47204a; border-radius: 14px;
+    padding: 16px 18px 10px; margin-bottom: 16px;
+  }
+  .day h2 { font-size: 19px; color: #ff8fbe; margin-bottom: 10px; }
+  .item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; padding: 7px 0; border-top: 1px solid #33163a;
+  }
+  .item:first-of-type { border-top: none; }
+  .item .title { font-size: 16px; }
+  .item .time { font-size: 15px; color: #ffd7e8; font-weight: 700; white-space: nowrap; }
+  .note { font-size: 13px; color: #cfa8bd; font-style: italic; margin-top: 2px; }
+  footer { text-align: center; color: #9a7d90; font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>LAS VEGAS</h1>
+    <div class="dates">Friday 5 - Thursday 11 February 2027</div>
+  </header>
+
+  <div class="hotel">
+    <div class="name">Flamingo Hotel</div>
+    <div class="sub">Check in Fri 5 Feb - Check out Thu 11 Feb</div>
+    <div class="sub">Remember get a magnet</div>
+  </div>
+
+  <div class="day">
+    <h2>Friday 5 February</h2>
+    <div class="item"><span class="title">Land in Las Vegas</span><span class="time">15:15</span></div>
+    <div class="item"><span class="title">Uber to Flamingo</span></div>
+    <div class="item"><span class="title">Check in</span></div>
+    <div class="item"><span class="title">Gambling on the Strip</span></div>
+    <div class="item"><span class="title">Drinking</span></div>
+    <div class="item"><span class="title">In-N-Out Burger</span></div>
+  </div>
+
+  <div class="day">
+    <h2>Saturday 6 February</h2>
+    <div class="item"><span class="title">Breakfast at the LINQ Promenade</span></div>
+    <div class="item"><span class="title">Frozen Baileys</span></div>
+    <div class="item"><span class="title">Caesars Palace - shopping and casino</span></div>
+    <div class="item"><span class="title">Dolly Parton exhibition</span></div>
+    <div class="note">Buy a cup of ambition</div>
+    <div class="item"><span class="title">I Love Sugar - Candy Martini Bar</span></div>
+    <div class="item"><span class="title">The Count Room, Flamingo</span></div>
+    <div class="item"><span class="title">Category 10 - Luke Combs bar</span></div>
+  </div>
+
+  <div class="day">
+    <h2>Sunday 7 February</h2>
+    <div class="item"><span class="title">Breakfast at Tom's Watch Bar, New York-New York</span></div>
+    <div class="item"><span class="title">New York-New York</span></div>
+    <div class="item"><span class="title">Excalibur</span></div>
+    <div class="item"><span class="title">Luxor</span></div>
+    <div class="item"><span class="title">Ri Ra Irish Pub, Mandalay Bay</span></div>
+    <div class="item"><span class="title">Stage Door Bar</span></div>
+  </div>
+
+  <div class="day">
+    <h2>Monday 8 February</h2>
+    <div class="item"><span class="title">Breakfast at the Omelette House</span></div>
+    <div class="item"><span class="title">Fremont Street Zipline</span></div>
+    <div class="item"><span class="title">Bingo at the Plaza</span><span class="time">14:00</span></div>
+    <div class="item"><span class="title">Hogs &amp; Heifers Saloon</span></div>
+    <div class="item"><span class="title">El Cortez Hotel and Casino</span></div>
+    <div class="item"><span class="title">Atomic Liquors</span></div>
+    <div class="item"><span class="title">Zak Bagans' Haunted Museum</span></div>
+    <div class="item"><span class="title">Neon Museum</span><span class="time">19:00</span></div>
+    <div class="note">Tickets booked</div>
+  </div>
+
+  <div class="day">
+    <h2>Tuesday 9 February</h2>
+    <div class="item"><span class="title">Breakfast at Peppermill</span></div>
+    <div class="item"><span class="title">Fontainebleau</span></div>
+    <div class="item"><span class="title">SkyJump at The STRAT</span></div>
+    <div class="item"><span class="title">Westgate Hotel and Casino</span></div>
+    <div class="item"><span class="title">Show - to be confirmed</span><span class="time">19:00</span></div>
+  </div>
+
+  <div class="day">
+    <h2>Wednesday 10 February</h2>
+    <div class="item"><span class="title">Flight Club</span></div>
+    <div class="item"><span class="title">Capo's Italian</span><span class="time">20:00</span></div>
+  </div>
+
+  <div class="day">
+    <h2>Thursday 11 February</h2>
+    <div class="item"><span class="title">Outlet shopping</span></div>
+  </div>
+
+  <footer>Updated 1 January 2027</footer>
+</div>
+</body>
+</html>
