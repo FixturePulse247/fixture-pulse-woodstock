@@ -6,30 +6,65 @@
 <title>Vegas 2027 - Trip Itinerary</title>
 <link rel="apple-touch-icon" href="/Vegas2027/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/Vegas2027/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Monoton&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: #160a18;
     color: #fdf3f7;
-    padding: 24px 16px 48px;
+    padding: 0 16px 48px;
   }
   .wrap { max-width: 640px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 8px; }
-  h1 {
-    font-size: 42px; letter-spacing: 2px; font-weight: 800;
-    color: #ff5da2;
-    text-shadow: 0 0 18px rgba(255, 45, 135, .55);
+  .hero {
+    position: relative; width: 100vw; margin-left: calc(50% - 50vw);
+    height: 340px; overflow: hidden;
+    background: #160a18 url('/Vegas2027/vegas-hero.jpg') center / cover no-repeat;
   }
-  .dates { color: #ffd7e8; font-size: 17px; margin-top: 6px; }
-  .hotel {
-    margin: 18px auto 26px; text-align: center;
-    background: #241026; border: 1px solid #ff5da2;
-    border-radius: 14px; padding: 14px 18px;
-    box-shadow: 0 0 14px rgba(255, 45, 135, .25);
+  @media (min-width: 640px) { .hero { height: 420px; } }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(10,0,6,.12), rgba(10,0,6,.45) 55%, rgba(24,2,14,.55));
   }
-  .hotel .name { font-size: 20px; font-weight: 700; color: #ffb3d1; }
-  .hotel .sub { font-size: 14px; color: #e8c9da; margin-top: 4px; }
+  .hero-inner {
+    position: absolute; z-index: 1; left: 0; right: 0; bottom: 0;
+    max-width: 640px; margin: 0 auto; padding: 0 16px 18px;
+  }
+  .neon-title {
+    font-family: "Monoton", cursive; font-weight: 400;
+    font-size: 52px; line-height: 1.1; letter-spacing: .04em;
+    color: #ff5c9e;
+    text-shadow: 0 0 6px rgba(255,92,158,.9), 0 0 18px rgba(224,33,138,.65), 0 0 34px rgba(224,33,138,.45);
+  }
+  @media (min-width: 640px) { .neon-title { font-size: 60px; } }
+  .hero-dates {
+    font-family: "Archivo", sans-serif; font-weight: 700; color: #ffffff;
+    font-size: 19px; margin-top: 8px;
+  }
+  .hero-count {
+    font-family: "Archivo", sans-serif; font-weight: 600;
+    color: rgba(255,255,255,.85); font-size: 14px; margin-top: 4px;
+  }
+  .hotelband {
+    width: 100vw; margin-left: calc(50% - 50vw);
+    background: #fbeef3; padding: 18px 16px 20px; margin-bottom: 20px;
+  }
+  .hotelcard {
+    max-width: 640px; margin: 0 auto;
+    background: #fff8fa; border: 2px solid #d61c60; border-radius: 14px;
+    box-shadow: 0 0 18px rgba(224,33,138,.45);
+    padding: 16px; display: flex; gap: 14px; align-items: flex-start;
+    font-family: "Archivo", sans-serif; color: #33101f;
+  }
+  .hotelbadge {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+    background: #d61c60; display: flex; align-items: center; justify-content: center;
+  }
+  .hotelcard .name { font-size: 20px; font-weight: 800; }
+  .hotelcard .line { font-size: 16px; margin-top: 7px; }
+  .hotelcard .pink { color: #d61c60; font-weight: 600; }
+  .hotelcard .nights { margin-left: 22px; }
   .day {
     background: #1f0d24; border: 1px solid #47204a; border-radius: 14px;
     padding: 16px 18px 10px; margin-bottom: 16px;
@@ -201,16 +236,42 @@
       </div>
     </div>
 <div class="wrap">
-  <header>
-    <h1>LAS VEGAS</h1>
-    <div class="dates">Friday 05 - Thursday 11 February 2027</div>
-  </header>
-
-  <div class="hotel">
-    <div class="name">Flamingo Hotel</div>
-    <div class="sub">Check in Fri 5 Feb - Check out Thu 11 Feb</div>
-    <div class="sub">Remember get a magnet</div>
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="neon-title">LAS VEGAS</div>
+      <div class="hero-dates">Friday 5 - Thursday 11 February 2027</div>
+      <div class="hero-count" id="countdown"></div>
+    </div>
   </div>
+
+  <div class="hotelband">
+    <div class="hotelcard">
+      <div class="hotelbadge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M3 18h18"/><path d="M3 21v-3"/><path d="M21 21v-3"/><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M7 8h4"/><path d="M13 8h4"/></svg>
+      </div>
+      <div>
+        <div class="name">Flamingo Hotel</div>
+        <div class="line">Check-in <span class="pink">Fri 5 Feb</span></div>
+        <div class="line">Check-out <span class="pink">Thu 11 Feb</span><span class="nights">6 nights</span></div>
+        <div class="line">Remember get a magnet</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('countdown');
+      if (!el) return;
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var start = new Date(2027, 1, 5);
+      var end = new Date(2027, 1, 11);
+      var days = Math.round((start - today) / 86400000);
+      if (days > 1) el.textContent = days + ' days to go';
+      else if (days === 1) el.textContent = '1 day to go';
+      else if (today <= end) el.textContent = 'You are in Las Vegas';
+      else el.style.display = 'none';
+    })();
+  </script>
 
   <div class="day">
     <h2>Friday 5 February</h2>
